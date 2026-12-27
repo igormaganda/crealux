@@ -1,12 +1,19 @@
-import { ArrowRight, Check } from 'lucide-react';
+import { Archive, ArrowRight, Check, MessageCircle, Send } from 'lucide-react';
 import {
   AppRoute,
   BrandVersion,
   MarronnierPost,
+  MessagingSettings,
   PlanningEvent,
   ViewDataState,
 } from '../../types';
 import { TIMEZONE_LABELS } from '../../data/crealuxData';
+import {
+  buildTelegramShareUrl,
+  buildWhatsAppUrl,
+  formatBatchValidationMessage,
+  triggerMonthlyPackZip,
+} from '../../utils/messagingAndExports';
 import {
   Button,
   EmptyBlock,
@@ -19,18 +26,22 @@ interface DashboardViewProps {
   brand: BrandVersion;
   posts: MarronnierPost[];
   planning: PlanningEvent[];
+  messaging?: MessagingSettings;
   viewState: ViewDataState;
   onRetry: () => void;
   onNavigate: (route: AppRoute) => void;
+  onToast?: (msg: string) => void;
 }
 
 export function DashboardView({
   brand,
   posts,
   planning,
+  messaging,
   viewState,
   onRetry,
   onNavigate,
+  onToast,
 }: DashboardViewProps) {
   if (viewState === 'error') {
     return <ErrorBlock onRetry={onRetry} />;
@@ -235,6 +246,66 @@ export function DashboardView({
               <ArrowRight className="h-4 w-4" />
             </Button>
           </div>
+        </div>
+      </section>
+
+      {/* Priority client communication hub (WhatsApp / Telegram) */}
+      <section className="rounded-[12px] border border-[var(--hair-strong)] bg-[var(--panel)] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="space-y-1 max-w-xl">
+          <SectionKicker>Canal client prioritaire</SectionKicker>
+          <h2 className="text-[17px] font-semibold">
+            WhatsApp & Telegram — {pendingPosts.length} validation(s) à envoyer
+          </h2>
+          <p className="text-[13px] text-[var(--muted)]">
+            Transmettez le lot en attente ou le pack mensuel complet (.zip) en un clic vers{' '}
+            <span className="font-mono text-[12px] text-[var(--ink)]">
+              {messaging?.whatsappPhone || '+221 77 412 88 90'}
+            </span>{' '}
+            ou Telegram.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <a
+            href={buildWhatsAppUrl(
+              messaging?.whatsappPhone || '+221 77 412 88 90',
+              formatBatchValidationMessage(posts, brand)
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-[40px] items-center gap-1.5 rounded-[8px] bg-[#1B7A43] px-3.5 text-[12px] font-semibold text-white hover:bg-[#156436] whitespace-nowrap"
+          >
+            <MessageCircle className="h-3.5 w-3.5" />
+            WhatsApp
+          </a>
+          <a
+            href={buildTelegramShareUrl(formatBatchValidationMessage(posts, brand))}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-[40px] items-center gap-1.5 rounded-[8px] bg-[#1D6DA8] px-3.5 text-[12px] font-semibold text-white hover:bg-[#175888] whitespace-nowrap"
+          >
+            <Send className="h-3.5 w-3.5" />
+            Telegram
+          </a>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              triggerMonthlyPackZip({ brand, posts, events: planning, settings: messaging });
+              onToast?.('Pack mensuel (.zip) généré et téléchargé.');
+            }}
+          >
+            <Archive className="h-3.5 w-3.5" />
+            Pack .zip
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => onNavigate({ zone: 'member', tab: 'messagerie' })}
+          >
+            Ouvrir le hub
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Button>
         </div>
       </section>
     </div>

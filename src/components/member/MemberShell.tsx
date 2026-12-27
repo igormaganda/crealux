@@ -9,6 +9,7 @@ import {
   CreditCard,
   Shield,
   ArrowLeft,
+  MessageCircle,
 } from 'lucide-react';
 import { AppRoute, ViewDataState } from '../../types';
 
@@ -19,6 +20,7 @@ export type MemberTab =
   | 'campagnes'
   | 'planning'
   | 'reseaux'
+  | 'messagerie'
   | 'abonnement'
   | 'donnees';
 
@@ -39,6 +41,7 @@ const SIDEBAR_ITEMS: { id: MemberTab; label: string; icon: React.ComponentType<{
   { id: 'campagnes', label: 'Campagnes', icon: Megaphone },
   { id: 'planning', label: 'Planning', icon: Calendar },
   { id: 'reseaux', label: 'Réseaux', icon: Share2 },
+  { id: 'messagerie', label: 'WhatsApp / TG', icon: MessageCircle },
   { id: 'abonnement', label: 'Abonnement', icon: CreditCard },
   { id: 'donnees', label: 'Données (RGPD)', icon: Shield },
 ];
@@ -223,6 +226,17 @@ export function MemberShell({
               }`}
             >
               Campagnes
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate({ zone: 'member', tab: 'messagerie' })}
+              className={`lg:hidden h-[32px] px-3 rounded-full border text-[12px] whitespace-nowrap cursor-pointer ${
+                activeTab === 'messagerie'
+                  ? 'border-[#1B7A43] text-[#155E34] bg-[#E3F5E9] font-semibold'
+                  : 'border-[var(--hair-strong)] text-[var(--muted)]'
+              }`}
+            >
+              WhatsApp/TG
             </button>
             <button
               type="button"

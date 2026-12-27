@@ -1,6 +1,17 @@
-import { useState } from 'react';
-import { Download, Eye, Check, FileText, Layers } from 'lucide-react';
-import { BrandVersion } from '../../types';
+import { useMemo, useState } from 'react';
+import {
+  Download,
+  Eye,
+  Check,
+  FileText,
+  Layers,
+  Archive,
+  MessageCircle,
+  Send,
+  Minus,
+  Plus,
+} from 'lucide-react';
+import { BrandVersion, MarronnierPost, MessagingSettings, PlanningEvent } from '../../types';
 import { IMAGES } from '../../data/crealuxData';
 import {
   PRINT_SPECS,
@@ -14,13 +25,73 @@ import {
   triggerPrinterSheetTxtDownload,
   triggerSvgDownload,
 } from '../../utils/printFileGenerator';
-import { Button, ImageWithFallback, Modal, SectionKicker } from '../ui/Primitives';
+import {
+  QuoteCity,
+  buildTelegramShareUrl,
+  buildWhatsAppUrl,
+  calculatePrintQuote,
+  formatPrintQuoteMessage,
+  triggerMonthlyPackZip,
+} from '../../utils/messagingAndExports';
+import { Button, ImageWithFallback, Modal, PricePair, SectionKicker } from '../ui/Primitives';
 
 interface MerchPreviewAndPrintProps {
   brand: BrandVersion;
   onToast: (msg: string) => void;
   justSavedVersion?: number | null;
+  posts?: MarronnierPost[];
+  events?: PlanningEvent[];
+  messaging?: MessagingSettings;
 }
+
+type TextileColorwayId = 'ecru' | 'noir' | 'terracotta' | 'marine';
+
+const TEXTILE_COLORWAYS: {
+  id: TextileColorwayId;
+  label: string;
+  swatch: string;
+  filter: string;
+  overlayColor: string;
+  overlayOpacity: number;
+  lightMark: boolean;
+}[] = [
+  {
+    id: 'ecru',
+    label: 'Écru naturel',
+    swatch: '#F3ECE1',
+    filter: 'none',
+    overlayColor: 'transparent',
+    overlayOpacity: 0,
+    lightMark: false,
+  },
+  {
+    id: 'noir',
+    label: 'Noir studio',
+    swatch: '#241E1C',
+    filter: 'brightness(0.42) contrast(1.18) saturate(0.2)',
+    overlayColor: '#1E1715',
+    overlayOpacity: 0.25,
+    lightMark: true,
+  },
+  {
+    id: 'terracotta',
+    label: 'Terracotta',
+    swatch: '#B94E2B',
+    filter: 'sepia(0.55) hue-rotate(-18deg) saturate(1.8) brightness(0.76)',
+    overlayColor: '#B94E2B',
+    overlayOpacity: 0.16,
+    lightMark: true,
+  },
+  {
+    id: 'marine',
+    label: 'Bleu nuit',
+    swatch: '#26344A',
+    filter: 'sepia(0.4) hue-rotate(175deg) saturate(1.5) brightness(0.62)',
+    overlayColor: '#1F2C40',
+    overlayOpacity: 0.22,
+    lightMark: true,
+  },
+];
 
 const SUPPORT_LIST: {
   id: PrintSupportId;
@@ -36,22 +107,65 @@ export function MerchPreviewAndPrint({
   brand,
   onToast,
   justSavedVersion = null,
+  posts = [],
+  events = [],
+  messaging,
 }: MerchPreviewAndPrintProps) {
   const [lockup, setLockup] = useState<'mark' | 'full'>('full');
   const [inkChoice, setInkChoice] = useState<'primary' | 'secondary'>('primary');
   const [blendMode, setBlendMode] = useState<'multiply' | 'normal'>('multiply');
+  const [colorwayId, setColorwayId] = useState<TextileColorwayId>('ecru');
   const [showGuides, setShowGuides] = useState(true);
   const [inspectId, setInspectId] = useState<PrintSupportId | null>(null);
   const [batModalOpen, setBatModalOpen] = useState(false);
   const [exportingId, setExportingId] = useState<string | null>(null);
 
-  const activeInk = inkChoice === 'primary' ? brand.primaryColor : brand.secondaryColor;
+  // Devis d'impression locale state
+  const [quoteCity, setQuoteCity] = useState<QuoteCity>('Dakar');
+  const [quantities, setQuantities] = useState<Record<PrintSupportId, number>>({
+    totebag: 50,
+    tshirt: 25,
+    casquette: 20,
+    kakemono: 1,
+  });
+
+  const colorway =
+    TEXTILE_COLORWAYS.find((c) => c.id === colorwayId) || TEXTILE_COLORWAYS[0];
+  const baseInk = inkChoice === 'primary' ? brand.primaryColor : brand.secondaryColor;
+  const activeInk = colorway.lightMark ? '#FBF5EE' : baseInk;
   const secondaryInk = inkChoice === 'primary' ? brand.secondaryColor : brand.primaryColor;
-  const activeCmyk = hexToCmyk(activeInk);
+  const activeCmyk = hexToCmyk(baseInk);
   const monogram = (brand.monogramText || brand.name.slice(0, 2) || 'CX')
     .slice(0, 2)
     .toUpperCase();
   const hasLogo = brand.logoMode === 'upload' && Boolean(brand.logoDataUrl);
+
+  const quote = useMemo(
+    () =>
+      calculatePrintQuote(
+        (Object.keys(quantities) as PrintSupportId[]).map((id) => ({
+          id,
+          qty: quantities[id],
+        })),
+        quoteCity,
+        colorway.label
+      ),
+    [quantities, quoteCity, colorway.label]
+  );
+
+  const quoteMessage = useMemo(
+    () => formatPrintQuoteMessage(brand, quote),
+    [brand, quote]
+  );
+
+  const waPhone = messaging?.whatsappPhone || '+221 77 412 88 90';
+
+  const adjustQty = (id: PrintSupportId, delta: number) => {
+    setQuantities((prev) => ({
+      ...prev,
+      [id]: Math.max(0, prev[id] + delta),
+    }));
+  };
 
   const renderClientMark = (size: 'xs' | 'sm' | 'md' | 'lg' = 'md') => {
     const dim =
@@ -225,6 +339,30 @@ export function MerchPreviewAndPrint({
               style={{ backgroundColor: brand.secondaryColor }}
             />
           </div>
+          <div
+            className="inline-flex items-center gap-1 rounded-[8px] border border-[var(--hair-strong)] bg-[var(--panel)] px-2 h-[38px]"
+            role="group"
+            aria-label="Coloris du textile"
+          >
+            <span className="font-mono text-[10px] uppercase text-[var(--muted)] mr-0.5 hidden sm:inline">
+              Textile
+            </span>
+            {TEXTILE_COLORWAYS.map((cw) => (
+              <button
+                key={cw.id}
+                type="button"
+                title={cw.label}
+                aria-label={`Coloris textile ${cw.label}`}
+                onClick={() => setColorwayId(cw.id)}
+                className={`h-5 w-5 rounded-full border cursor-pointer ${
+                  colorwayId === cw.id
+                    ? 'border-[var(--ink)] ring-2 ring-[var(--cta)] ring-offset-1'
+                    : 'border-black/20'
+                }`}
+                style={{ backgroundColor: cw.swatch }}
+              />
+            ))}
+          </div>
         </div>
       </div>
 
@@ -232,18 +370,34 @@ export function MerchPreviewAndPrint({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {SUPPORT_LIST.map(({ id, image }) => {
           const spec = PRINT_SPECS[id];
+          const isTextile = id !== 'kakemono';
           return (
             <article
               key={id}
-              className="rounded-[12px] border border-[var(--hair)] bg-[var(--panel)] overflow-hidden flex flex-col justify-between"
+              className="rounded-[12px] border border-[var(--hair-strong)] bg-[var(--panel)] overflow-hidden flex flex-col justify-between"
             >
               <div className="relative aspect-square w-full border-b border-[var(--hair)] bg-[var(--surface-soft)] overflow-hidden">
-                <ImageWithFallback
-                  src={image}
-                  alt={`${spec.label} avec le logo ${brand.name}`}
-                  className="h-full w-full object-cover"
-                  fallbackTitle={spec.label}
-                />
+                <div
+                  className="h-full w-full"
+                  style={isTextile && colorway.filter !== 'none' ? { filter: colorway.filter } : undefined}
+                >
+                  <ImageWithFallback
+                    src={image}
+                    alt={`${spec.label} (${colorway.label}) avec le logo ${brand.name}`}
+                    className="h-full w-full object-cover"
+                    fallbackTitle={spec.label}
+                  />
+                </div>
+                {isTextile && colorway.overlayOpacity > 0 && (
+                  <div
+                    className="pointer-events-none absolute inset-0 mix-blend-multiply"
+                    style={{
+                      backgroundColor: colorway.overlayColor,
+                      opacity: colorway.overlayOpacity,
+                    }}
+                    aria-hidden="true"
+                  />
+                )}
 
                 {/* Tote bag: centered cleanly on cotton body (y: 45–89%, x: 29–71%) */}
                 {id === 'totebag' && (
@@ -443,13 +597,138 @@ export function MerchPreviewAndPrint({
             variant="ghost"
             size="sm"
             onClick={() => {
-              triggerPrinterSheetTxtDownload(brand, { showGuides, inkOverride: activeInk, lockup });
+              triggerPrinterSheetTxtDownload(brand, { showGuides, inkOverride: baseInk, lockup });
               onToast('Fiche technique imprimeur (.txt) téléchargée.');
             }}
           >
             <FileText className="h-3.5 w-3.5" />
             Fiche imprimeur (.txt)
           </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              triggerMonthlyPackZip({
+                brand,
+                posts,
+                events,
+                settings: messaging,
+                printOptions: { showGuides, inkOverride: baseInk, lockup },
+              });
+              onToast('Pack complet (.zip) imprimeur + planning + messages téléchargé.');
+            }}
+          >
+            <Archive className="h-3.5 w-3.5" />
+            Pack complet (.zip)
+          </Button>
+        </div>
+      </div>
+
+      {/* Local Print Quote Estimator + Direct WhatsApp / Telegram BAT dispatch */}
+      <div className="rounded-[12px] border border-[var(--hair-strong)] bg-[var(--panel)] p-5 space-y-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <SectionKicker>Devis indicatif atelier local</SectionKicker>
+            <h3 className="text-[17px] font-semibold mt-0.5">
+              Estimez votre tirage & envoyez le BAT
+            </h3>
+          </div>
+          <div className="inline-flex rounded-[8px] border border-[var(--hair-strong)] bg-[var(--page)] p-0.5">
+            {(['Dakar', 'Abidjan', 'Ouagadougou', 'Paris'] as QuoteCity[]).map((city) => (
+              <button
+                key={city}
+                type="button"
+                onClick={() => setQuoteCity(city)}
+                className={`h-[32px] px-2.5 rounded-[6px] text-[12px] font-medium cursor-pointer whitespace-nowrap ${
+                  quoteCity === city
+                    ? 'bg-[var(--ink)] text-[var(--page)]'
+                    : 'text-[var(--muted)] hover:text-[var(--ink)]'
+                }`}
+              >
+                {city}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {(['totebag', 'tshirt', 'casquette', 'kakemono'] as PrintSupportId[]).map((id) => {
+            const spec = PRINT_SPECS[id];
+            const step = id === 'kakemono' ? 1 : 5;
+            const line = quote.lines.find((l) => l.id === id);
+            return (
+              <div
+                key={id}
+                className="rounded-[10px] border border-[var(--hair)] bg-[var(--surface-soft)] p-3.5 space-y-2.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[13px] font-semibold">{spec.label}</span>
+                  <span className="font-mono text-[10px] text-[var(--muted)]">
+                    {id === 'kakemono' ? 'Unité' : colorway.label}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    aria-label={`Diminuer quantité ${spec.label}`}
+                    onClick={() => adjustQty(id, -step)}
+                    className="h-[34px] w-[34px] rounded-[7px] border border-[var(--hair-strong)] bg-[var(--panel)] inline-flex items-center justify-center cursor-pointer hover:bg-[var(--hover)]"
+                  >
+                    <Minus className="h-3.5 w-3.5" />
+                  </button>
+                  <span className="cx-mono-data text-[16px] font-semibold">{quantities[id]}</span>
+                  <button
+                    type="button"
+                    aria-label={`Augmenter quantité ${spec.label}`}
+                    onClick={() => adjustQty(id, step)}
+                    className="h-[34px] w-[34px] rounded-[7px] border border-[var(--hair-strong)] bg-[var(--panel)] inline-flex items-center justify-center cursor-pointer hover:bg-[var(--hover)]"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+                <div className="font-mono text-[11px] text-[var(--muted)] text-center">
+                  {line
+                    ? `${line.totalEur} € · ${line.totalFcfa.toLocaleString('fr-FR')} FCFA`
+                    : '0 € · 0 FCFA'}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="pt-4 border-t border-[var(--hair)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-baseline gap-3">
+              <span className="font-mono text-[11px] uppercase text-[var(--muted)]">
+                Total estimé ({quoteCity}) :
+              </span>
+              <PricePair eur={quote.totalEur} fcfa={quote.totalFcfa} size="md" />
+            </div>
+            <div className="font-mono text-[11px] text-[var(--muted)]">
+              Délai indicatif : {quote.estimatedLeadTime} · {quote.currencyNote}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <a
+              href={buildWhatsAppUrl(waPhone, quoteMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-[40px] items-center gap-1.5 rounded-[8px] bg-[#1B7A43] px-4 text-[12px] font-semibold text-white hover:bg-[#156436] whitespace-nowrap"
+            >
+              <MessageCircle className="h-3.5 w-3.5" />
+              Envoyer devis WhatsApp
+            </a>
+            <a
+              href={buildTelegramShareUrl(quoteMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-[40px] items-center gap-1.5 rounded-[8px] bg-[#1D6DA8] px-4 text-[12px] font-semibold text-white hover:bg-[#175888] whitespace-nowrap"
+            >
+              <Send className="h-3.5 w-3.5" />
+              Telegram
+            </a>
+          </div>
         </div>
       </div>
 

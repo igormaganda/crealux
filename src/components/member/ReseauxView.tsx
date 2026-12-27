@@ -1,21 +1,25 @@
 import { useState } from 'react';
-import { Trash2, Edit3, Check } from 'lucide-react';
-import { ChannelId, SocialConnector, ViewDataState } from '../../types';
+import { Trash2, Edit3, Check, MessageCircle, Send, ArrowRight } from 'lucide-react';
+import { ChannelId, MessagingSettings, SocialConnector, ViewDataState } from '../../types';
 import { Button, EmptyBlock, ErrorBlock, SectionKicker } from '../ui/Primitives';
 
 interface ReseauxViewProps {
   connectors: SocialConnector[];
+  messaging?: MessagingSettings;
   viewState: ViewDataState;
   onRetry: () => void;
   onUpdateConnector: (channel: ChannelId, patch: Partial<SocialConnector>) => void;
+  onOpenMessaging?: () => void;
   onToast: (msg: string) => void;
 }
 
 export function ReseauxView({
   connectors,
+  messaging,
   viewState,
   onRetry,
   onUpdateConnector,
+  onOpenMessaging,
   onToast,
 }: ReseauxViewProps) {
   const [editing, setEditing] = useState<ChannelId | null>(null);
@@ -157,6 +161,48 @@ export function ReseauxView({
           );
         })}
       </div>
+
+      {/* Priority client messaging channels (honest status) */}
+      <section className="rounded-[12px] border border-[var(--hair-strong)] bg-[var(--panel)] p-5 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <SectionKicker>Messagerie prioritaire client</SectionKicker>
+            <h2 className="text-[17px] font-semibold mt-0.5">WhatsApp & Telegram</h2>
+          </div>
+          {onOpenMessaging && (
+            <Button variant="primary" size="sm" onClick={onOpenMessaging}>
+              Configurer & envoyer
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+          )}
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="rounded-[10px] border border-[var(--hair)] bg-[var(--surface-soft)] p-3.5 space-y-1">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#155E34]">
+                <MessageCircle className="h-4 w-4" />
+                WhatsApp
+              </span>
+              <span className="font-mono text-[10px] uppercase text-[#155E34]">wa.me actif</span>
+            </div>
+            <div className="font-mono text-[11px] text-[var(--muted)]">
+              Numéro : {messaging?.whatsappPhone || '+221 77 412 88 90'} · API Cloud webhook en attente.
+            </div>
+          </div>
+          <div className="rounded-[10px] border border-[var(--hair)] bg-[var(--surface-soft)] p-3.5 space-y-1">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#165380]">
+                <Send className="h-4 w-4" />
+                Telegram
+              </span>
+              <span className="font-mono text-[10px] uppercase text-[#165380]">t.me actif</span>
+            </div>
+            <div className="font-mono text-[11px] text-[var(--muted)]">
+              Canal : @{messaging?.telegramHandle || 'atelierkarite_dakar'} · Bot Token non configuré.
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

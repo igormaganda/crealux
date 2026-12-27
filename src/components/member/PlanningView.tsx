@@ -1,13 +1,30 @@
 import { useState } from 'react';
-import { Plus, Check, X, Calendar as CalendarIcon, AlertCircle } from 'lucide-react';
 import {
+  Plus,
+  Check,
+  X,
+  Calendar as CalendarIcon,
+  AlertCircle,
+  Download,
+  MessageCircle,
+  Send,
+} from 'lucide-react';
+import {
+  BrandVersion,
   ChannelId,
+  MessagingSettings,
   PlanningEvent,
   SocialConnector,
   TimezoneId,
   ViewDataState,
 } from '../../types';
 import { TIMEZONE_LABELS } from '../../data/crealuxData';
+import {
+  buildTelegramShareUrl,
+  buildWhatsAppUrl,
+  formatPlanningDigestMessage,
+  triggerIcsDownload,
+} from '../../utils/messagingAndExports';
 import {
   Button,
   EmptyBlock,
@@ -19,6 +36,8 @@ import {
 interface PlanningViewProps {
   events: PlanningEvent[];
   connectors: SocialConnector[];
+  brand?: BrandVersion;
+  messaging?: MessagingSettings;
   viewState: ViewDataState;
   onRetry: () => void;
   onUpdateEvent: (id: string, patch: Partial<PlanningEvent>) => void;
@@ -31,6 +50,8 @@ const WEEKDAYS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim']; // Lundi-pre
 export function PlanningView({
   events,
   connectors,
+  brand,
+  messaging,
   viewState,
   onRetry,
   onUpdateEvent,
@@ -103,6 +124,42 @@ export function PlanningView({
               Agenda mensuel
             </button>
           </div>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              triggerIcsDownload(events, brand?.name || 'Ma Marque');
+              onToast('Agenda .ics téléchargé (Google, Apple, Outlook).');
+            }}
+          >
+            <Download className="h-3.5 w-3.5" />
+            Export .ics
+          </Button>
+          {brand && (
+            <>
+              <a
+                href={buildWhatsAppUrl(
+                  messaging?.whatsappPhone || '+221 77 412 88 90',
+                  formatPlanningDigestMessage(events, brand)
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-[36px] items-center gap-1.5 rounded-[8px] bg-[#1B7A43] px-3 text-[12px] font-semibold text-white hover:bg-[#156436] whitespace-nowrap"
+              >
+                <MessageCircle className="h-3.5 w-3.5" />
+                WhatsApp
+              </a>
+              <a
+                href={buildTelegramShareUrl(formatPlanningDigestMessage(events, brand))}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-[36px] items-center gap-1.5 rounded-[8px] bg-[#1D6DA8] px-3 text-[12px] font-semibold text-white hover:bg-[#175888] whitespace-nowrap"
+              >
+                <Send className="h-3.5 w-3.5" />
+                Telegram
+              </a>
+            </>
+          )}
           <Button variant="primary" size="sm" onClick={() => setAddOpen(true)}>
             <Plus className="h-4 w-4" />
             Événement client

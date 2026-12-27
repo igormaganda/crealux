@@ -7,6 +7,8 @@ import {
   CampaignItem,
   ChannelId,
   MarronnierPost,
+  MessageLogEntry,
+  MessagingSettings,
   NotificationToast,
   PlanItem,
   PlanningEvent,
@@ -15,6 +17,7 @@ import {
   VerticalId,
   ViewDataState,
 } from './types';
+import { DEFAULT_MESSAGING_SETTINGS } from './utils/messagingAndExports';
 import {
   INITIAL_AUDIT,
   INITIAL_BRAND_ASSETS,
@@ -42,6 +45,7 @@ import { MarronniersView } from './components/member/MarronniersView';
 import { CampagnesView } from './components/member/CampagnesView';
 import { PlanningView } from './components/member/PlanningView';
 import { ReseauxView } from './components/member/ReseauxView';
+import { MessagingHubView } from './components/member/MessagingHubView';
 import { AbonnementView } from './components/member/AbonnementView';
 import { DonneesView } from './components/member/DonneesView';
 import { BackofficeShell } from './components/backoffice/BackofficeShell';
@@ -89,6 +93,12 @@ export default function App() {
   const [incidents, setIncidents] = useState<StaffIncident[]>(() =>
     loadStored('incidents', INITIAL_INCIDENTS)
   );
+  const [messagingSettings, setMessagingSettings] = useState<MessagingSettings>(() =>
+    loadStored('messagingSettings', DEFAULT_MESSAGING_SETTINGS)
+  );
+  const [messageLogs, setMessageLogs] = useState<MessageLogEntry[]>(() =>
+    loadStored('messageLogs', [])
+  );
   const [toasts, setToasts] = useState<NotificationToast[]>([]);
 
   // Persist interactive state changes in localStorage
@@ -106,12 +116,26 @@ export default function App() {
           connectors,
           audit,
           incidents,
+          messagingSettings,
+          messageLogs,
         })
       );
     } catch {
       // Ignore quota errors
     }
-  }, [plans, brandVersions, brandAssets, marronniers, campaigns, planning, connectors, audit, incidents]);
+  }, [
+    plans,
+    brandVersions,
+    brandAssets,
+    marronniers,
+    campaigns,
+    planning,
+    connectors,
+    audit,
+    incidents,
+    messagingSettings,
+    messageLogs,
+  ]);
 
   // Dualité de thème lumineuse : Atelier ivoire chaud (vitrine) / Clair papier de travail (membre & backoffice)
   const theme: 'atelier' | 'light' =
@@ -294,15 +318,20 @@ export default function App() {
               brand={currentBrand}
               posts={marronniers}
               planning={planning}
+              messaging={messagingSettings}
               viewState={viewState}
               onRetry={() => setViewState('populated')}
               onNavigate={navigate}
+              onToast={pushToast}
             />
           )}
           {route.tab === 'kit' && (
             <BrandKitView
               versions={brandVersions}
               assets={brandAssets}
+              posts={marronniers}
+              events={planning}
+              messaging={messagingSettings}
               viewState={viewState}
               onRetry={() => setViewState('populated')}
               onSaveVersion={handleSaveBrandVersion}
@@ -319,6 +348,8 @@ export default function App() {
             <MarronniersView
               posts={marronniers}
               brandName={currentBrand.name}
+              brand={currentBrand}
+              messaging={messagingSettings}
               viewState={viewState}
               onRetry={() => setViewState('populated')}
               onUpdatePost={handleUpdatePost}
@@ -340,6 +371,8 @@ export default function App() {
             <PlanningView
               events={planning}
               connectors={connectors}
+              brand={currentBrand}
+              messaging={messagingSettings}
               viewState={viewState}
               onRetry={() => setViewState('populated')}
               onUpdateEvent={handleUpdateEvent}
@@ -350,9 +383,37 @@ export default function App() {
           {route.tab === 'reseaux' && (
             <ReseauxView
               connectors={connectors}
+              messaging={messagingSettings}
               viewState={viewState}
               onRetry={() => setViewState('populated')}
               onUpdateConnector={handleUpdateConnector}
+              onOpenMessaging={() => navigate({ zone: 'member', tab: 'messagerie' })}
+              onToast={pushToast}
+            />
+          )}
+          {route.tab === 'messagerie' && (
+            <MessagingHubView
+              brand={currentBrand}
+              posts={marronniers}
+              events={planning}
+              settings={messagingSettings}
+              logs={messageLogs}
+              viewState={viewState}
+              onRetry={() => setViewState('populated')}
+              onUpdateSettings={(patch) =>
+                setMessagingSettings((prev) => ({ ...prev, ...patch }))
+              }
+              onLogMessage={(entry) =>
+                setMessageLogs((prev) => [
+                  {
+                    ...entry,
+                    id: `MSG-${Date.now().toString(36).toUpperCase()}`,
+                    createdAt: new Date().toISOString().slice(11, 16) + ' GMT',
+                  },
+                  ...prev.slice(0, 19),
+                ])
+              }
+              onUpdatePost={handleUpdatePost}
               onToast={pushToast}
             />
           )}

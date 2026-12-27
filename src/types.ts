@@ -28,6 +28,7 @@ export type AppRoute =
         | 'campagnes'
         | 'planning'
         | 'reseaux'
+        | 'messagerie'
         | 'abonnement'
         | 'donnees';
     }
@@ -227,4 +228,30 @@ export interface NotificationToast {
   id: string;
   message: string;
   tone: 'neutral' | 'live' | 'danger';
+}
+
+export interface MessagingSettings {
+  whatsappPhone: string;
+  whatsappGroupLabel: string;
+  telegramHandle: string;
+  telegramChannelUrl: string;
+  preferredChannel: 'whatsapp' | 'telegram';
+  digestDay: string;
+  digestTime: string;
+  timezone: TimezoneId;
+  notifyNewDrafts: boolean;
+  notifyReminder48h: boolean;
+  notifyValidationReceipt: boolean;
+  notifyPublishFailure: boolean;
+  notifyWeeklyDigest: boolean;
+}
+
+export interface MessageLogEntry {
+  id: string;
+  channel: 'whatsapp' | 'telegram';
+  kind: 'validation' | 'lot' | 'planning' | 'devis' | 'kit' | 'commande';
+  recipient: string;
+  summary: string;
+  createdAt: string;
+  mode: 'lien_direct' | 'copie' | 'simulation_commande';
 }

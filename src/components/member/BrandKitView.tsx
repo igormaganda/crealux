@@ -1,6 +1,14 @@
 import { useState } from 'react';
 import { Upload, Trash2, Check, Edit3 } from 'lucide-react';
-import { BrandAsset, BrandVersion, TimezoneId, ViewDataState } from '../../types';
+import {
+  BrandAsset,
+  BrandVersion,
+  MarronnierPost,
+  MessagingSettings,
+  PlanningEvent,
+  TimezoneId,
+  ViewDataState,
+} from '../../types';
 import { TIMEZONE_LABELS, IMAGES } from '../../data/crealuxData';
 import {
   BrandLogoMark,
@@ -15,6 +23,9 @@ import { MerchPreviewAndPrint } from './MerchPreviewAndPrint';
 interface BrandKitViewProps {
   versions: BrandVersion[];
   assets: BrandAsset[];
+  posts?: MarronnierPost[];
+  events?: PlanningEvent[];
+  messaging?: MessagingSettings;
   viewState: ViewDataState;
   onRetry: () => void;
   onSaveVersion: (v: Omit<BrandVersion, 'version' | 'savedAt'>) => void;
@@ -27,6 +38,9 @@ interface BrandKitViewProps {
 export function BrandKitView({
   versions,
   assets,
+  posts,
+  events,
+  messaging,
   viewState,
   onRetry,
   onSaveVersion,
@@ -539,6 +553,9 @@ export function BrandKitView({
         brand={displayed}
         onToast={onToast}
         justSavedVersion={justSavedVersion}
+        posts={posts}
+        events={events}
+        messaging={messaging}
       />
 
       {/* Brand Asset Library */}
