@@ -1,0 +1,804 @@
+import { useState } from 'react';
+import { Calendar, Check, ChevronDown, Layers, Palette, ShieldCheck } from 'lucide-react';
+import { AppRoute, PlanItem, VerticalId } from '../../types';
+import { INITIAL_PLANS, IMAGES, VERTICALS } from '../../data/crealuxData';
+import { Button, ImageWithFallback, PricePair } from '../ui/Primitives';
+
+interface HomeViewProps {
+  plans?: PlanItem[];
+  onNavigate: (route: AppRoute) => void;
+}
+
+const VERTICAL_ORDER: VerticalId[] = ['beaute', 'mode', 'associations', 'commerces'];
+
+const HERO_AVATARS = [
+  IMAGES.beaute,
+  IMAGES.mode,
+  IMAGES.commerces,
+  IMAGES.associations,
+];
+
+const MARQUEE_ITEMS = [
+  'Réseaux sociaux',
+  'T-shirts',
+  'Casquettes',
+  'Tote bags',
+  'Kakemonos',
+  'Tabaski',
+  'Korité',
+  'Fête des mères',
+  'Black Friday',
+];
+
+const SUPPORT_CARDS = [
+  {
+    id: 'social',
+    title: 'Réseaux sociaux',
+    text: 'Posts, stories et carrousels aux couleurs de votre marque, prêts chaque semaine.',
+    spec: 'POST 1:1 · STORY 9:16 · CARROUSEL 4:5',
+    image: IMAGES.refSocial,
+    tint: 'var(--peach)',
+    wide: true,
+    live: true,
+    imgPos: 'object-center',
+  },
+  {
+    id: 'tshirt',
+    title: 'T-shirts',
+    text: "Votre logo ou monogramme décliné pour l'équipe, les événements ou la vente.",
+    spec: "FICHIER D'IMPRESSION · INCLUS",
+    image: IMAGES.refTshirt,
+    tint: 'var(--rose)',
+    wide: true,
+    live: false,
+    imgPos: 'object-top',
+  },
+  {
+    id: 'cap',
+    title: 'Casquettes',
+    text: 'Un logo brodé discret, lisible même en petit format.',
+    spec: 'FICHIER BRODERIE · INCLUS',
+    image: IMAGES.refCap,
+    tint: 'var(--sun)',
+    wide: false,
+    live: false,
+    imgPos: 'object-center',
+  },
+  {
+    id: 'tote',
+    title: 'Tote bags',
+    text: 'Le sac qui fait de vos clientes vos meilleures ambassadrices.',
+    spec: "FICHIER D'IMPRESSION · INCLUS",
+    image: IMAGES.refTote,
+    tint: 'var(--sage)',
+    wide: false,
+    live: false,
+    imgPos: 'object-top',
+  },
+  {
+    id: 'kakemono',
+    title: 'Kakemonos',
+    text: 'Le roll-up de vos salons, collectes et lancements, à la bonne charte.',
+    spec: '85 × 200 CM · INCLUS',
+    image: IMAGES.refKakemono,
+    tint: 'var(--peach)',
+    wide: false,
+    live: false,
+    imgPos: 'object-top',
+  },
+];
+
+const STEPS = [
+  {
+    icon: Palette,
+    title: 'Votre kit de marque',
+    desc: 'Couleurs, police, ton et logo — en 5 minutes, une seule fois.',
+    tint: 'var(--peach)',
+  },
+  {
+    icon: Calendar,
+    title: 'Vos dates qui comptent',
+    desc: 'Tabaski, Korité, fête des mères, rentrée : 10 marronniers prêts.',
+    tint: 'var(--rose)',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Votre validation',
+    desc: 'Vous validez ou refusez. Rien ne part sans vous.',
+    tint: 'var(--sage)',
+  },
+  {
+    icon: Layers,
+    title: 'Vos supports déclinés',
+    desc: "Réseaux, t-shirts, casquettes, tote bags et kakemonos — même charte.",
+    tint: 'var(--sun)',
+  },
+];
+
+const PEOPLE_CARDS = [
+  {
+    id: 'beaute' as VerticalId,
+    img: IMAGES.beaute,
+    quote: "Je valide mes posts dans le car rapide le matin. Ma page n'a jamais été aussi régulière.",
+    name: 'Awa D.',
+    brand: 'Maison Karité',
+    city: 'Dakar',
+  },
+  {
+    id: 'mode' as VerticalId,
+    img: IMAGES.mode,
+    quote: 'Avant, je publiais la veille de Tabaski. Maintenant le planning me prévient six semaines avant.',
+    name: 'Moussa N.',
+    brand: 'Atelier Ndar',
+    city: 'Saint-Louis',
+  },
+  {
+    id: 'associations' as VerticalId,
+    img: IMAGES.associations,
+    quote: 'Nos donateurs voient le résultat de chaque collecte en temps réel, avec la bonne charte.',
+    name: 'Mariam K.',
+    brand: 'Teranga Solidaire',
+    city: 'Ouagadougou',
+  },
+  {
+    id: 'commerces' as VerticalId,
+    img: IMAGES.commerces,
+    quote: 'Mes clientes reconnaissent nos tote bags en ville et nos posts sur Facebook immédiatement.',
+    name: 'Kadiatou K.',
+    brand: 'Boutique Teranga',
+    city: 'Abidjan',
+  },
+];
+
+const BEFORE_AGENCE: [string, string][] = [
+  ['Brief par WhatsApp', 'J+0'],
+  ['Premier devis', 'J+3'],
+  ['Allers-retours sur le logo', '×4'],
+  ['Visuel livré', 'J+12'],
+  ['Budget moyen', '500 000 FCFA'],
+];
+
+const AFTER_CREALUX: [string, string][] = [
+  ['Kit appliqué automatiquement', '5 MIN'],
+  ['Dates locales sourcées', '10 / AN MIN.'],
+  ['Validation', '2 CLICS'],
+  ['Abonnement', 'DÈS 19 €'],
+  ['Prix affiché = prix payé', '€ + FCFA'],
+];
+
+const REF_FAQS: [string, string][] = [
+  [
+    "Qu'est-ce que Créalux ?",
+    'Un studio de marque et de contenu en abonnement : vous configurez votre marque une fois, la plateforme prépare vos contenus et votre planning.',
+  ],
+  [
+    'Est-ce que quelque chose est publié sans moi ?',
+    'Jamais. Chaque contenu passe par votre validation, et chaque étape est tracée.',
+  ],
+  [
+    "D'où viennent les dates du planning ?",
+    "D'un calendrier sourcé (fêtes nationales, journées mondiales, fêtes religieuses estimées) et de vos propres événements. La source est affichée à chaque fois.",
+  ],
+  [
+    'Comment payer ?',
+    'Par carte bancaire, puis Mobile Money (Wave, Orange Money) dès son ouverture. Le prix affiché est le prix payé, en € et en FCFA.',
+  ],
+  [
+    'Les réseaux sont-ils connectés automatiquement ?',
+    'Pas encore : les connecteurs sont affichés avec leur état réel. Vous déclarez vos comptes et exportez vos contenus en attendant.',
+  ],
+];
+
+function EyebrowPill({ children }: { children: React.ReactNode }) {
+  return <span className="cx-eyebrow-pill">{children}</span>;
+}
+
+export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
+  const [selectedVertical, setSelectedVertical] = useState<VerticalId>('beaute');
+  const [compareTab, setCompareTab] = useState<'agence' | 'crealux'>('crealux');
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  const beautePlans = plans.filter((p) => p.vertical === 'beaute');
+  const compareRows = compareTab === 'agence' ? BEFORE_AGENCE : AFTER_CREALUX;
+
+  return (
+    <div className="bg-[var(--page)] text-[var(--ink)] overflow-x-clip">
+      {/* 1. Hero — exact collage layout matching reference */}
+      <section className="relative overflow-hidden">
+        <div
+          className="cx-blob -top-[120px] -right-[80px] h-[520px] w-[520px]"
+          style={{ background: 'var(--peach)' }}
+          aria-hidden="true"
+        />
+        <div
+          className="cx-blob -bottom-[100px] -left-[120px] h-[380px] w-[380px]"
+          style={{ background: 'var(--rose)' }}
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 cx-container pt-12 pb-20 sm:pt-20 grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
+          {/* Left column */}
+          <div>
+            <div className="flex items-center gap-3 mb-6">
+              <div className="flex -space-x-2 shrink-0">
+                {HERO_AVATARS.map((src, i) => (
+                  <img
+                    key={src}
+                    src={src}
+                    alt=""
+                    className={`h-9 w-9 rounded-full object-cover ${i < 2 ? 'object-top' : 'object-center'}`}
+                    style={{ border: '2px solid var(--page)' }}
+                  />
+                ))}
+              </div>
+              <p className="text-[13px] sm:text-sm text-[var(--muted)] leading-snug">
+                Pensé pour les créatrices et marques de Dakar, Abidjan, Ouaga &amp; la diaspora
+              </p>
+            </div>
+
+            <h1 className="cx-hero-title">
+              Votre marque, <span className="cx-hl">partout</span> où l&apos;on vous voit.
+            </h1>
+
+            <p className="text-[var(--muted)] mt-6 max-w-lg text-[17px] leading-relaxed">
+              Une seule charte, déclinée sur vos réseaux sociaux, vos t-shirts, casquettes, tote
+              bags et kakemonos. Vous validez, on s&apos;occupe du reste.
+            </p>
+
+            {/* 01 · Choisissez votre secteur panel */}
+            <div className="mt-8 cx-panel rounded-[20px] border border-[var(--hair-strong)] bg-[var(--panel)] p-4 sm:p-5 w-full max-w-xl">
+              <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--muted)] mb-3">
+                01 · Choisissez votre secteur
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                {VERTICAL_ORDER.map((id) => {
+                  const active = selectedVertical === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      data-on={active ? 'true' : 'false'}
+                      onClick={() => setSelectedVertical(id)}
+                      className={`cx-tile h-[44px] rounded-[14px] border px-3.5 font-mono text-[12px] uppercase tracking-[0.05em] flex items-center justify-start cursor-pointer ${
+                        active
+                          ? 'text-[var(--ink)] font-semibold'
+                          : 'border-[var(--hair-strong)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--hover)]'
+                      }`}
+                    >
+                      <span className="flex items-center gap-2 truncate">
+                        {active && (
+                          <span
+                            className="inline-block h-2 w-2 rounded-full bg-[var(--live)] shrink-0"
+                            aria-hidden="true"
+                          />
+                        )}
+                        <span className="truncate">{VERTICALS[id].monoLabel}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+              <Button
+                variant="primary"
+                size="md"
+                fullWidth
+                className="mt-3"
+                onClick={() =>
+                  onNavigate({
+                    zone: 'auth',
+                    page: 'auth',
+                    mode: 'signup',
+                    vertical: selectedVertical,
+                  })
+                }
+              >
+                Commencer — {VERTICALS[selectedVertical].label}
+              </Button>
+            </div>
+          </div>
+
+          {/* Right column: EXACT hero collage matching reference */}
+          <div className="relative h-[460px] sm:h-[560px]">
+            <img
+              src={IMAGES.refHero}
+              alt="Entrepreneure dans son atelier avec tablette et tissus"
+              className="absolute right-0 top-0 w-[72%] h-[86%] object-cover object-top rounded-[28px]"
+            />
+            <img
+              src={IMAGES.refTshirt}
+              alt="T-shirt Maison Karité brandé"
+              className="absolute left-0 bottom-0 w-[42%] h-[52%] object-cover object-top rounded-[22px] cx-lift"
+              style={{ border: '6px solid var(--page)' }}
+            />
+
+            {/* Floating palette card top-left */}
+            <div className="cx-float-card absolute left-[4%] top-[10%] px-4 py-3 cx-lift">
+              <p className="font-mono text-[10px] uppercase tracking-[0.04em] text-[var(--muted)]">
+                Charte appliquée
+              </p>
+              <div className="flex gap-1.5 mt-2">
+                {['#C8430F', '#FBE7B8', '#4A2341', '#F8D7DE'].map((hex) => (
+                  <span
+                    key={hex}
+                    className="h-6 w-6 rounded-full"
+                    style={{ background: hex, border: '1px solid var(--hair)' }}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* Floating validation card bottom-right */}
+            <div className="cx-float-card absolute right-[2%] sm:right-[6%] bottom-[4%] px-4 py-3 flex items-center gap-3 cx-lift max-w-[260px]">
+              <span
+                className="h-9 w-9 rounded-full grid place-items-center shrink-0"
+                style={{ background: 'var(--sage)' }}
+              >
+                <Check className="h-4 w-4 text-[var(--ink)]" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-[13px] font-semibold text-[var(--ink)] truncate">
+                  Post Tabaski validé
+                </p>
+                <p className="font-mono text-[10px] uppercase text-[var(--muted)] truncate">
+                  PROGRAMMÉ · 17 MAI · 10:00 DAKAR
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. VIOLET / PLUM Marquee Band — EXACT match to reference */}
+      <div
+        className="py-5 overflow-hidden"
+        style={{ background: 'var(--plum)', color: '#FBF5EE' }}
+        aria-hidden="true"
+      >
+        <div className="cx-marquee-track cx-display text-lg font-bold">
+          {[...Array(2)].flatMap((_, loopIdx) =>
+            MARQUEE_ITEMS.map((item) => (
+              <span key={`${item}-${loopIdx}`} className="flex items-center gap-10 whitespace-nowrap">
+                <span>{item}</span>
+                <span style={{ color: 'var(--live)' }}>✦</span>
+              </span>
+            ))
+          )}
+        </div>
+      </div>
+
+      {/* 3. Supports créatifs & branding — EXACT 6-column Bento Grid matching reference */}
+      <section id="supports" className="py-14 sm:py-20">
+        <div className="cx-container">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <EyebrowPill>Supports créatifs &amp; branding</EyebrowPill>
+            <h2 className="cx-h2 mt-4">Une identité, tous vos supports.</h2>
+            <p className="text-[var(--muted)] mt-3">
+              Ce que vos clientes voient en ligne, elles le retrouvent sur vos t-shirts, vos sacs et
+              vos stands.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+            {SUPPORT_CARDS.map((card) => (
+              <article
+                key={card.id}
+                className={`rounded-[24px] overflow-hidden cx-lift flex flex-col ${
+                  card.wide ? 'lg:col-span-3' : 'lg:col-span-2'
+                }`}
+                style={{ background: card.tint }}
+              >
+                <div className="p-3 pb-0">
+                  <img
+                    src={card.image}
+                    alt={card.title}
+                    loading="lazy"
+                    className={`w-full object-cover rounded-[18px] ${card.imgPos} ${
+                      card.wide ? 'aspect-[16/10]' : 'aspect-[4/5]'
+                    }`}
+                  />
+                </div>
+                <div className="p-5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="cx-h3">{card.title}</h3>
+                      {card.live && (
+                        <span
+                          className="inline-flex items-center rounded-full px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] border"
+                          style={{
+                            background: 'var(--panel)',
+                            color: 'var(--live-text)',
+                            borderColor: 'var(--live)',
+                          }}
+                        >
+                          Disponible
+                        </span>
+                      )}
+                    </div>
+                    <p
+                      className="text-sm mt-2 leading-relaxed"
+                      style={{ color: 'var(--ink)', opacity: 0.82 }}
+                    >
+                      {card.text}
+                    </p>
+                  </div>
+                  <p className="font-mono text-[10px] uppercase mt-3 text-[var(--muted)]">
+                    {card.spec}
+                  </p>
+                </div>
+              </article>
+            ))}
+
+            {/* Full-width Plum banner matching reference */}
+            <article
+              className="rounded-[24px] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:col-span-2 lg:col-span-6"
+              style={{ background: 'var(--plum)', color: '#FBF5EE' }}
+            >
+              <div>
+                <p className="cx-display text-2xl font-bold leading-tight">
+                  Et demain : flyers, cartes de visite, packaging.
+                </p>
+                <p className="text-sm mt-1 opacity-80">
+                  Testez déjà votre propre logo sur tote bag, t-shirt, casquette et kakémono depuis
+                  votre kit de marque.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => onNavigate({ zone: 'member', tab: 'kit' })}
+                  className="inline-flex h-[42px] items-center justify-center rounded-full border border-[#FBF5EE]/35 px-5 text-[13px] font-medium text-[#FBF5EE] hover:bg-white/10 cursor-pointer whitespace-nowrap"
+                >
+                  Aperçu sur objets
+                </button>
+                <Button
+                  variant="primary"
+                  size="md"
+                  onClick={() => onNavigate({ zone: 'auth', page: 'auth', mode: 'signup' })}
+                >
+                  Créer ma charte
+                </Button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Comment ça marche */}
+      <section className="py-12 sm:py-16">
+        <div className="cx-container">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <EyebrowPill>Comment ça marche</EyebrowPill>
+            <h2 className="cx-h2 mt-4">Quatre étapes, une seule validation : la vôtre.</h2>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {STEPS.map((step, i) => {
+              const Icon = step.icon;
+              return (
+                <div
+                  key={step.title}
+                  className="cx-panel rounded-[20px] border border-[var(--hair)] bg-[var(--panel)] p-6 cx-lift"
+                >
+                  <span
+                    className="h-12 w-12 rounded-2xl grid place-items-center"
+                    style={{ background: step.tint }}
+                  >
+                    <Icon className="h-5 w-5 text-[var(--ink)]" strokeWidth={1.6} />
+                  </span>
+                  <p className="font-mono text-xs mt-6 text-[var(--live-text)]">0{i + 1}</p>
+                  <p className="cx-h3 mt-1">{step.title}</p>
+                  <p className="text-[var(--muted)] text-sm mt-2 leading-relaxed">{step.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Elles et ils créent (4 human cards, aspect-[4/3]) */}
+      <section className="py-12 sm:py-16">
+        <div className="cx-container">
+          <div className="max-w-2xl mb-10">
+            <EyebrowPill>Elles et ils créent</EyebrowPill>
+            <h2 className="cx-h2 mt-4">Des marques portées par des visages.</h2>
+            <p className="text-[var(--muted)] mt-3">
+              Exemples de profils accompagnés — témoignages illustratifs.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {PEOPLE_CARDS.map((p) => (
+              <figure
+                key={p.id}
+                className="cx-panel rounded-[20px] border border-[var(--hair)] bg-[var(--panel)] overflow-hidden cx-lift flex flex-col"
+              >
+                <img
+                  src={p.img}
+                  alt={p.name}
+                  loading="lazy"
+                  className="w-full aspect-[4/3] object-cover object-top"
+                />
+                <figcaption className="p-5 flex-1 flex flex-col justify-between">
+                  <p className="text-[15px] leading-snug text-[var(--ink)]">« {p.quote} »</p>
+                  <p className="font-mono text-[11px] text-[var(--muted)] mt-4 uppercase">
+                    {p.name} · {p.brand} · {p.city}
+                  </p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Avant / après */}
+      <section className="py-12 sm:py-16">
+        <div className="cx-container">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <EyebrowPill>Avant / après</EyebrowPill>
+            <h2 className="cx-h2 mt-4">Sept allers-retours avec l&apos;agence — ou Créalux.</h2>
+          </div>
+
+          <div className="cx-panel rounded-[20px] border border-[var(--hair-strong)] bg-[var(--panel)] p-2 max-w-3xl mx-auto">
+            <div className="flex gap-1 p-1">
+              {(
+                [
+                  ['agence', "Avec l'agence"],
+                  ['crealux', 'Avec Créalux'],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setCompareTab(key)}
+                  className={`flex-1 h-[40px] rounded-full text-[13px] font-medium cursor-pointer border ${
+                    compareTab === key
+                      ? 'bg-[var(--cta)] border-[var(--cta)] text-white'
+                      : 'bg-[var(--panel)] border-[var(--hair-strong)] text-[var(--ink)] hover:bg-[var(--hover)]'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <ul className="mt-2 divide-y divide-[var(--hair)]">
+              {compareRows.map(([label, val]) => (
+                <li
+                  key={label}
+                  className="flex justify-between gap-4 px-4 py-3.5 text-sm text-[var(--ink)]"
+                >
+                  <span>{label}</span>
+                  <span
+                    className={`cx-mono-data ${
+                      compareTab === 'crealux' ? 'text-[var(--ink)] font-medium' : 'text-[var(--muted)]'
+                    }`}
+                  >
+                    {val}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Secteurs — 4 tall full-bleed aspect-[3/4] portrait cards */}
+      <section className="py-12 sm:py-16">
+        <div className="cx-container">
+          <div className="max-w-2xl mb-10">
+            <EyebrowPill>Secteurs</EyebrowPill>
+            <h2 className="cx-h2 mt-4">Quatre métiers, quatre calendriers.</h2>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {VERTICAL_ORDER.map((id) => {
+              const v = VERTICALS[id];
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => onNavigate({ zone: 'front', page: 'vertical', vertical: id })}
+                  className="group relative rounded-[24px] overflow-hidden aspect-[3/4] cx-lift text-left cursor-pointer"
+                >
+                  <ImageWithFallback
+                    src={v.image}
+                    alt={v.label}
+                    className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    fallbackTitle={v.label}
+                  />
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        'linear-gradient(to top, rgba(43,29,24,0.88), rgba(43,29,24,0) 58%)',
+                    }}
+                  />
+                  <div className="absolute bottom-0 left-0 right-0 p-5 text-[#FBF5EE]">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.06em] opacity-85">
+                      {v.monoLabel}
+                    </p>
+                    <p className="cx-display text-xl font-bold mt-1">{v.label}</p>
+                    <p className="text-sm opacity-85 mt-1 leading-snug">{v.shortPromise}</p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Programme fondateurs — EXACT --sun banner matching reference */}
+      <section className="py-10 sm:py-14">
+        <div className="cx-container">
+          <div
+            className="rounded-[28px] p-6 sm:p-10 grid md:grid-cols-[1fr_auto] gap-6 items-center"
+            style={{ background: 'var(--sun)' }}
+          >
+            <div>
+              <EyebrowPill>Programme fondateurs</EyebrowPill>
+              <h2 className="cx-h2 mt-4">20 places à −30 % à vie.</h2>
+              <p className="mt-2 text-sm text-[var(--ink)]/80">
+                Réservé aux premiers abonnés, tous secteurs confondus.
+              </p>
+            </div>
+            <div className="cx-mono-data md:text-right">
+              <div className="text-5xl font-semibold text-[var(--ink)]">
+                13<span className="text-xl opacity-60"> / 20</span>
+              </div>
+              <div className="text-xs mt-1 uppercase opacity-70">places restantes</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Tarifs — 3 Beauté cards + registry link */}
+      <section className="py-12 sm:py-16">
+        <div className="cx-container">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <EyebrowPill>Tarifs</EyebrowPill>
+            <h2 className="cx-h2 mt-4">Tout ce qu&apos;une marque publie, compté.</h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-4">
+            {beautePlans.map((plan) => (
+              <div
+                key={plan.id}
+                className={`cx-panel rounded-[20px] bg-[var(--panel)] p-6 flex flex-col justify-between gap-6 border ${
+                  plan.popular ? 'border-[var(--cta)] ring-1 ring-[var(--cta)]/25' : 'border-[var(--hair)]'
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="cx-h3">{plan.name}</p>
+                    {plan.popular && (
+                      <span
+                        className="inline-flex rounded-full px-2.5 py-0.5 font-mono text-[10px] uppercase border"
+                        style={{
+                          background: 'var(--peach)',
+                          color: 'var(--live-text)',
+                          borderColor: 'var(--live)',
+                        }}
+                      >
+                        Populaire
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-5 pb-4 border-b border-[var(--hair)]">
+                    <PricePair eur={plan.priceEur} fcfa={plan.priceFcfa} stacked size="lg" />
+                  </div>
+                  <ul className="mt-4 text-sm divide-y divide-[var(--hair)]">
+                    <li className="flex justify-between py-2.5">
+                      <span className="text-[var(--muted)]">Publications / mois</span>
+                      <span className="cx-mono-data">{plan.postsPerMonth}</span>
+                    </li>
+                    <li className="flex justify-between py-2.5">
+                      <span className="text-[var(--muted)]">Marronniers inclus</span>
+                      <span className="cx-mono-data">{plan.marronniersIncluded}</span>
+                    </li>
+                    <li className="flex justify-between py-2.5">
+                      <span className="text-[var(--muted)]">Réseaux</span>
+                      <span className="cx-mono-data">{plan.channels}</span>
+                    </li>
+                    <li className="flex justify-between py-2.5">
+                      <span className="text-[var(--muted)]">Campagnes / mois</span>
+                      <span className="cx-mono-data">{plan.campaigns}</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <Button
+                  variant={plan.popular ? 'primary' : 'ghost'}
+                  size="md"
+                  fullWidth
+                  onClick={() =>
+                    onNavigate({
+                      zone: 'front',
+                      page: 'checkout',
+                      vertical: 'beaute',
+                      pack: plan.pack,
+                    })
+                  }
+                >
+                  Choisir {plan.name}
+                </Button>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center mt-8">
+            <Button
+              variant="ghost"
+              size="md"
+              onClick={() => onNavigate({ zone: 'front', page: 'registre' })}
+            >
+              Voir les 12 combinaisons
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* 10. Questions fréquentes */}
+      <section className="py-12 sm:py-16">
+        <div className="cx-container">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <EyebrowPill>Questions</EyebrowPill>
+            <h2 className="cx-h2 mt-4">Questions fréquentes</h2>
+          </div>
+
+          <div className="max-w-3xl mx-auto border-t border-[var(--hair)]">
+            {REF_FAQS.map(([q, a], idx) => (
+              <div key={q} className="border-b border-[var(--hair)]">
+                <button
+                  type="button"
+                  onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                  className="flex w-full items-center justify-between gap-4 py-5 text-left text-[15px] font-medium text-[var(--ink)] cursor-pointer"
+                >
+                  <span>{q}</span>
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 text-[var(--muted)] transition-transform ${
+                      openFaq === idx ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+                {openFaq === idx && (
+                  <p className="pb-5 text-[14px] text-[var(--muted)] leading-relaxed">{a}</p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 11. Closing split CTA banner matching reference (peach + full-height ref_kakemono.jpg) */}
+      <section className="py-10 sm:py-14">
+        <div className="cx-container">
+          <div
+            className="relative rounded-[28px] overflow-hidden grid md:grid-cols-2"
+            style={{ background: 'var(--peach)' }}
+          >
+            <div className="p-8 sm:p-12 flex flex-col justify-center">
+              <h2 className="cx-hero-title">
+                Votre marque.
+                <br />
+                <span className="cx-hl">Validée par vous.</span>
+              </h2>
+              <Button
+                variant="primary"
+                size="md"
+                className="mt-8 self-start"
+                onClick={() => onNavigate({ zone: 'auth', page: 'auth', mode: 'signup' })}
+              >
+                Créer mon kit de marque
+              </Button>
+            </div>
+            <img
+              src={IMAGES.refKakemono}
+              alt="Kakemono lors d'une collecte"
+              loading="lazy"
+              className="w-full h-72 md:h-full max-h-[520px] object-cover object-top"
+            />
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

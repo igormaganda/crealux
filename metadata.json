@@ -1,0 +1,6 @@
+{
+  "name": "Créalux Studio",
+  "description": "Studio de marque et de contenu externalisé mobile-first : vitrine publique, espace membre et backoffice staff/admin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

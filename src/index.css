@@ -1,0 +1,365 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Geist", system-ui, sans-serif;
+  --font-sans: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Thème par défaut : Warm Editorial (inspiré du design de référence et optimisé AA) */
+:root,
+[data-theme="atelier"] {
+  --page: #FBF5EE;
+  --panel: #FFFFFF;
+  --surface-soft: #F6E9DD;
+  --hair: rgba(70, 35, 20, 0.10);
+  --hair-strong: rgba(70, 35, 20, 0.18);
+  --hover: #F6E9DD;
+  --ink: #2B1D18;
+  --muted: #6B5A52;
+  --muted-subtle: #7A6960;
+  --live: #FF6A2B;
+  --live-text: #C2410C;
+  --cta: #C8430F;
+  --flag: #B45309;
+  --danger: #9F1239;
+  --peach: #FFE4D2;
+  --rose: #F8D7DE;
+  --sage: #DFEADB;
+  --sun: #FBE7B8;
+  --plum: #4A2341;
+  --terracotta: #C2622D;
+  --cream: #F5EFE7;
+  --ease-cx: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --gutter: clamp(16px, 4vw, 24px);
+}
+
+/* Espace membre & backoffice : Contraste net (lin chaud #EFE7DC vs cartes blanches #FFFFFF + sidebars sombres) */
+[data-theme="light"] {
+  --page: #EFE7DC;
+  --panel: #FFFFFF;
+  --surface-soft: #F7F1E9;
+  --hair: rgba(43, 29, 24, 0.14);
+  --hair-strong: rgba(43, 29, 24, 0.24);
+  --hover: #E6DBCD;
+  --ink: #241712;
+  --muted: #5A4942;
+  --muted-subtle: #6D5B53;
+  --live: #FF6A2B;
+  --live-text: #B83A0B;
+  --cta: #C8430F;
+  --flag: #A14A07;
+  --danger: #9F1239;
+  --peach: #FFE4D2;
+  --rose: #F8D7DE;
+  --sage: #DFEADB;
+  --sun: #FBE7B8;
+  --plum: #4A2341;
+  --sidebar-member: #2B1D18;
+  --sidebar-member-active: #452F27;
+  --sidebar-bo: #3B1B33;
+  --sidebar-bo-active: #56294A;
+  --terracotta: #C2622D;
+  --cream: #F5EFE7;
+  --ease-cx: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --gutter: clamp(16px, 4vw, 24px);
+}
+
+/* Option sombre (consultable uniquement dans le Design System) */
+[data-theme="dark"] {
+  --page: #0B0C0E;
+  --panel: #121214;
+  --surface-soft: #18191D;
+  --hair: rgba(255, 255, 255, 0.08);
+  --hair-strong: rgba(255, 255, 255, 0.15);
+  --hover: #222328;
+  --ink: #FAFAFA;
+  --muted: #C9C5BD;
+  --muted-subtle: #A8A29E;
+  --live: #FF6A2B;
+  --live-text: #FF8A57;
+  --cta: #FAFAFA;
+  --flag: #F5A524;
+  --danger: #FF8A7A;
+  --peach: #3B2820;
+  --rose: #3A2229;
+  --sage: #223026;
+  --sun: #3A311D;
+  --plum: #4A2341;
+  --terracotta: #C2622D;
+  --cream: #F5EFE7;
+  --ease-cx: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --gutter: clamp(16px, 4vw, 24px);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--page);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--page);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition: background-color 180ms var(--ease-cx),
+                border-color 180ms var(--ease-cx),
+                color 180ms var(--ease-cx),
+                opacity 180ms var(--ease-cx),
+                transform 260ms var(--ease-cx);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--live);
+    outline-offset: 2px;
+  }
+}
+
+.cx-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.cx-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+[data-theme="atelier"] .cx-hero-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.038em;
+  line-height: 1.02;
+}
+
+.cx-hero-title {
+  font-size: clamp(2.35rem, 5vw, 4.1rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+[data-theme="atelier"] .cx-h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.cx-h2 {
+  font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+[data-theme="atelier"] .cx-h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.cx-h3 {
+  font-size: 1.25rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+.cx-mono-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature underline highlight from reference */
+.cx-hl {
+  color: var(--cta);
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+.cx-hl::after {
+  content: "";
+  position: absolute;
+  left: -0.04em;
+  right: -0.04em;
+  bottom: 0.06em;
+  height: 0.24em;
+  background: var(--peach);
+  z-index: -1;
+  border-radius: 6px;
+}
+
+/* Soft GPU ambient blobs (only inside hero overflow-hidden wrapper) */
+.cx-blob {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(72px);
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Editorial floating card */
+.cx-float-card {
+  background: var(--panel);
+  border: 1px solid var(--hair);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px -22px rgba(70, 35, 20, 0.28);
+}
+
+/* Smooth lift hover */
+.cx-lift {
+  transition: transform 320ms var(--ease-cx), border-color 180ms var(--ease-cx), background-color 180ms var(--ease-cx);
+}
+.cx-lift:hover {
+  transform: translateY(-4px);
+}
+
+/* Peach eyebrow pill matching reference */
+.cx-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.28rem 0.78rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background-color: var(--peach);
+  color: var(--live-text);
+}
+
+/* Smooth infinite marquee matching reference (40s, gap 2.5rem) */
+.cx-marquee-track {
+  display: flex;
+  gap: 2.5rem;
+  width: max-content;
+  animation: cx-mq 40s linear infinite;
+}
+.cx-marquee-track:hover {
+  animation-play-state: paused;
+}
+@keyframes cx-mq {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes cx-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.9; }
+}
+
+.cx-skeleton {
+  background-color: var(--hover);
+  border: 1px solid var(--hair);
+  animation: cx-pulse 1.6s ease-in-out infinite;
+}
+
+/* Storefront pill overrides for exact warm theme feel */
+[data-theme="atelier"] .cx-btn-primary {
+  background-color: var(--cta);
+  border-color: var(--cta);
+  color: #FFFFFF;
+  border-radius: 999px;
+}
+[data-theme="atelier"] .cx-btn-primary:hover:not(:disabled) {
+  background-color: #B03A0D;
+  border-color: #B03A0D;
+  opacity: 1;
+}
+[data-theme="atelier"] .cx-btn-ghost {
+  background-color: var(--panel);
+  border-radius: 999px;
+}
+[data-theme="atelier"] .cx-panel {
+  border-radius: 20px;
+}
+[data-theme="atelier"] .cx-tile {
+  border-radius: 14px;
+  background-color: var(--panel);
+}
+[data-theme="atelier"] .cx-tile[data-on="true"] {
+  background-color: var(--peach);
+  border-color: var(--cta);
+  color: var(--ink);
+}
+
+/* Workspace / backoffice contrast polish */
+[data-theme="light"] .cx-btn-primary {
+  background-color: var(--cta);
+  border-color: var(--cta);
+  color: #FFFFFF;
+}
+[data-theme="light"] .cx-btn-primary:hover:not(:disabled) {
+  background-color: #B03A0D;
+  border-color: #B03A0D;
+  opacity: 1;
+}
+[data-theme="light"] .cx-btn-ghost {
+  background-color: var(--panel);
+  border-color: var(--hair-strong);
+  color: var(--ink);
+}
+[data-theme="light"] .cx-btn-ghost:hover:not(:disabled) {
+  background-color: var(--surface-soft);
+}
+[data-theme="light"] main section > div,
+[data-theme="light"] main > div > section.bg-\[var\(--panel\)\],
+[data-theme="light"] .cx-elevated {
+  box-shadow: 0 1px 2px rgba(43, 29, 24, 0.04), 0 10px 24px -18px rgba(43, 29, 24, 0.14);
+}
+[data-theme="light"] table thead {
+  background-color: var(--surface-soft);
+}
+[data-theme="light"] table tbody tr {
+  transition: background-color 140ms var(--ease-cx);
+}
+[data-theme="light"] table tbody tr:hover {
+  background-color: #FAF5EE;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-skeleton,
+  .cx-marquee-track {
+    animation: none;
+  }
+  .cx-lift:hover {
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
