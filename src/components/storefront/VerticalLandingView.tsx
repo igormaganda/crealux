@@ -68,7 +68,7 @@ export function VerticalLandingView({ verticalId, plans, onNavigate }: VerticalL
           style={{ background: 'var(--peach)' }}
           aria-hidden="true"
         />
-        <div className="relative z-10 cx-container py-12 sm:py-20">
+        <div className="relative z-10 cx-container py-12 sm:py-[50px]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-between">
               <div>
@@ -178,7 +178,7 @@ export function VerticalLandingView({ verticalId, plans, onNavigate }: VerticalL
 
       {/* 2. Vitrine : 3 exemples de visuels générés */}
       <section className="border-b border-[var(--hair)]">
-        <div className="cx-container py-14 sm:py-16">
+        <div className="cx-container py-[50px] sm:py-[50px]">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <SectionKicker>Fini la page blanche</SectionKicker>
@@ -237,7 +237,7 @@ export function VerticalLandingView({ verticalId, plans, onNavigate }: VerticalL
 
       {/* 3. Marronniers sectoriels (frise des 10 dates clés) */}
       <section className="border-b border-[var(--hair)]">
-        <div className="cx-container py-14 sm:py-16">
+        <div className="cx-container py-[50px] sm:py-[50px]">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <SectionKicker>Marronniers {vertical.label}</SectionKicker>
@@ -276,7 +276,7 @@ export function VerticalLandingView({ verticalId, plans, onNavigate }: VerticalL
 
       {/* 4. Grille tarifaire du secteur (3 packs) */}
       <section className="border-b border-[var(--hair)]">
-        <div className="cx-container py-14 sm:py-16">
+        <div className="cx-container py-[50px] sm:py-[50px]">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <SectionKicker>Tarifs {vertical.monoLabel}</SectionKicker>
@@ -369,7 +369,7 @@ export function VerticalLandingView({ verticalId, plans, onNavigate }: VerticalL
 
       {/* 5. Démonstrateur à onglets du flux sectoriel */}
       <section className="border-b border-[var(--hair)]">
-        <div className="cx-container py-14 sm:py-16">
+        <div className="cx-container py-[50px] sm:py-[50px]">
           <SectionKicker>Flux éditorial</SectionKicker>
           <h2 className="cx-h2 mt-2 mb-6">De l’idée au post validé en un écran.</h2>
 
@@ -430,7 +430,7 @@ export function VerticalLandingView({ verticalId, plans, onNavigate }: VerticalL
 
       {/* 6. Témoignage + FAQ */}
       <section>
-        <div className="cx-container py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="cx-container py-[50px] sm:py-[50px] grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-5 rounded-[12px] border border-[var(--hair)] bg-[var(--panel)] p-6 flex flex-col justify-between gap-6">
             <p className="text-[16px] leading-relaxed text-[var(--ink)]">
               « {vertical.testimonial.quote} »

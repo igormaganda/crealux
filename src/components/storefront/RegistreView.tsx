@@ -23,7 +23,7 @@ export function RegistreView({ plans, onNavigate }: RegistreViewProps) {
   return (
     <div className="bg-[var(--page)] text-[var(--ink)]">
       <section className="border-b border-[var(--hair)]">
-        <div className="cx-container py-14 sm:py-16">
+        <div className="cx-container py-[50px] sm:py-[50px]">
           <SectionKicker>Tarifs clairs · Zéro devis flou</SectionKicker>
           <h1 className="cx-hero-title mt-3">
             Fini les devis qui doublent.
@@ -49,7 +49,7 @@ export function RegistreView({ plans, onNavigate }: RegistreViewProps) {
         </div>
       </section>
 
-      <section className="cx-container py-10 sm:py-14">
+      <section className="cx-container py-10 sm:py-[50px]">
         <div className="flex flex-wrap gap-2 mb-6">
           {FILTER_OPTIONS.map((opt) => (
             <button

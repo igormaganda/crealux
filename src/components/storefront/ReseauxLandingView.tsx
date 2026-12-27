@@ -129,7 +129,7 @@ export function ReseauxLandingView({ onNavigate }: ReseauxLandingViewProps) {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 cx-container py-12 sm:py-20">
+        <div className="relative z-10 cx-container py-12 sm:py-[50px]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
               <div className="space-y-4">
@@ -263,7 +263,7 @@ export function ReseauxLandingView({ onNavigate }: ReseauxLandingViewProps) {
 
       {/* 2. Interactive Annual Calendar Preview */}
       <section id="planning-auto" className="border-b border-[var(--hair)] bg-[var(--surface-soft)]">
-        <div className="cx-container py-16 sm:py-20 space-y-8">
+        <div className="cx-container py-[50px] sm:py-[50px] space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl">
               <SectionKicker>Ne ratez plus une seule vente</SectionKicker>
@@ -384,7 +384,7 @@ export function ReseauxLandingView({ onNavigate }: ReseauxLandingViewProps) {
 
       {/* 3. How the automatic calendar works (4 steps) */}
       <section className="border-b border-[var(--hair)] bg-[var(--page)]">
-        <div className="cx-container py-16 sm:py-20 space-y-10">
+        <div className="cx-container py-[50px] sm:py-[50px] space-y-10">
           <div className="max-w-2xl">
             <SectionKicker>Zéro prise de tête</SectionKicker>
             <h2 className="cx-h2 mt-2">
@@ -417,7 +417,7 @@ export function ReseauxLandingView({ onNavigate }: ReseauxLandingViewProps) {
 
       {/* 4. Supported networks & honest connector status */}
       <section className="border-b border-[var(--hair)] bg-[var(--page)]">
-        <div className="cx-container py-16 sm:py-20 space-y-10">
+        <div className="cx-container py-[50px] sm:py-[50px] space-y-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="max-w-2xl">
               <SectionKicker>Moins d’effort, plus de cohérence</SectionKicker>
@@ -459,7 +459,7 @@ export function ReseauxLandingView({ onNavigate }: ReseauxLandingViewProps) {
 
       {/* 5. Closing CTA matching home page warmth */}
       <section className="bg-[var(--peach)]/65">
-        <div className="cx-container py-16 sm:py-20 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div className="cx-container py-[50px] sm:py-[50px] flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="max-w-2xl space-y-3">
             <SectionKicker>Prêt à ne plus jamais manquer une date clé ?</SectionKicker>
             <h2 className="cx-h2">

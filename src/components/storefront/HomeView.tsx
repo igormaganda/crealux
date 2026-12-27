@@ -216,7 +216,7 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 cx-container pt-12 pb-20 sm:pt-20 grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
+        <div className="relative z-10 cx-container pt-12 pb-20 sm:pt-[50px] grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
           {/* Left column */}
           <div>
             <div className="flex items-center gap-3 mb-6">
@@ -369,7 +369,7 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
       </div>
 
       {/* 3. Supports créatifs & branding — EXACT 6-column Bento Grid matching reference */}
-      <section id="supports" className="py-14 sm:py-20">
+      <section id="supports" className="py-[50px] sm:py-[50px]">
         <div className="cx-container">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <EyebrowPill>Fini le bricolage visuel</EyebrowPill>
@@ -468,7 +468,7 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
       </section>
 
       {/* 4. Comment ça marche */}
-      <section className="py-12 sm:py-16">
+      <section className="py-12 sm:py-[50px]">
         <div className="cx-container">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <EyebrowPill>Fini les allers-retours</EyebrowPill>
@@ -500,7 +500,7 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
       </section>
 
       {/* 5. Elles et ils créent (4 human cards, aspect-[4/3]) */}
-      <section className="py-12 sm:py-16">
+      <section className="py-12 sm:py-[50px]">
         <div className="cx-container">
           <div className="max-w-2xl mb-10">
             <EyebrowPill>Celles et ceux qui ont soufflé</EyebrowPill>
@@ -535,7 +535,7 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
       </section>
 
       {/* 6. Avant / après */}
-      <section className="py-12 sm:py-16">
+      <section className="py-12 sm:py-[50px]">
         <div className="cx-container">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <EyebrowPill>Le coût caché de la débrouille</EyebrowPill>
@@ -586,7 +586,7 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
       </section>
 
       {/* 7. Secteurs — 4 tall full-bleed aspect-[3/4] portrait cards */}
-      <section className="py-12 sm:py-16">
+      <section className="py-12 sm:py-[50px]">
         <div className="cx-container">
           <div className="max-w-2xl mb-10">
             <EyebrowPill>Votre métier</EyebrowPill>
@@ -631,7 +631,7 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
       </section>
 
       {/* 8. Programme fondateurs — EXACT --sun banner matching reference */}
-      <section className="py-10 sm:py-14">
+      <section className="py-10 sm:py-[50px]">
         <div className="cx-container">
           <div
             className="rounded-[28px] p-6 sm:p-10 grid md:grid-cols-[1fr_auto] gap-6 items-center"
@@ -655,7 +655,7 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
       </section>
 
       {/* 9. Tarifs — 3 Beauté cards + registry link */}
-      <section className="py-12 sm:py-16">
+      <section className="py-12 sm:py-[50px]">
         <div className="cx-container">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <EyebrowPill>Tarifs transparents</EyebrowPill>
@@ -741,7 +741,7 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
       </section>
 
       {/* 10. Questions fréquentes */}
-      <section className="py-12 sm:py-16">
+      <section className="py-12 sm:py-[50px]">
         <div className="cx-container">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <EyebrowPill>Questions</EyebrowPill>
@@ -773,7 +773,7 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
       </section>
 
       {/* 11. Closing split CTA banner matching reference (peach + full-height ref_kakemono.jpg) */}
-      <section className="py-10 sm:py-14">
+      <section className="py-10 sm:py-[50px]">
         <div className="cx-container">
           <div
             className="relative rounded-[28px] overflow-hidden grid md:grid-cols-2"

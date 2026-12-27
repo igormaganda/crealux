@@ -111,7 +111,7 @@ export function BrandingSupportsSection({
       id="supports"
       className="border-b border-[var(--hair)] bg-[var(--surface-soft)]"
     >
-      <div className="cx-container py-16 sm:py-20 space-y-10">
+      <div className="cx-container py-[50px] sm:py-[50px] space-y-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl">
             <SectionKicker>{kicker}</SectionKicker>

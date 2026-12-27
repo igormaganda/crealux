@@ -3,7 +3,7 @@ import { AppRoute } from '../../types';
 export function StorefrontFooter({ onNavigate }: { onNavigate: (route: AppRoute) => void }) {
   return (
     <footer className="border-t border-[var(--hair)] bg-[var(--page)] text-[var(--ink)]">
-      <div className="cx-container py-14 grid grid-cols-1 md:grid-cols-12 gap-10">
+      <div className="cx-container py-[50px] grid grid-cols-1 md:grid-cols-12 gap-10">
         {/* Narrow brand column (AdsGoo asymmetric footer) */}
         <div className="md:col-span-4 space-y-3">
           <div className="text-[18px] font-semibold tracking-[-0.02em]">Créalux Studio</div>

@@ -44,7 +44,7 @@ export function CheckoutView({
 
   return (
     <div className="bg-[var(--page)] text-[var(--ink)] min-h-[75vh]">
-      <div className="cx-container py-10 sm:py-16 max-w-4xl">
+      <div className="cx-container py-10 sm:py-[50px] max-w-4xl">
         <button
           type="button"
           onClick={() => onNavigate({ zone: 'front', page: 'registre' })}
