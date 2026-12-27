@@ -133,19 +133,17 @@ export function ReseauxLandingView({ onNavigate }: ReseauxLandingViewProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
               <div className="space-y-4">
-                <SectionKicker>Réseaux sociaux · Calendrier éditorial annuel</SectionKicker>
+                <SectionKicker>Réseaux sociaux · Fini la page muette</SectionKicker>
                 <h1 className="cx-hero-title">
-                  Votre planning social
+                  Plus jamais la panne d’idée
                   <br />
-                  généré <span className="cx-hl">automatiquement</span>
-                  <br />
-                  sur toute l’année.
+                  la veille d’une <span className="cx-hl">grande date</span>.
                 </h1>
                 <p className="max-w-xl text-[16px] text-[var(--muted)] leading-relaxed">
-                  Dès la création de votre kit de marque, Créalux construit un planning annuel de
-                  publications basé sur vos <strong>marronniers officiels et locaux</strong>{' '}
-                  (fêtes religieuses, journées mondiales, saisons commerciales et temps forts de
-                  votre secteur). Vous relisez, ajustez et validez avant chaque envoi.
+                  Entre les commandes, la boutique et les imprévus, publier au bon moment finit
+                  toujours au dernier instant. Vos dates qui font vendre (Tabaski, Korité, 8 mars,
+                  rentrée…) sont <strong>déjà calées sur l’année</strong> : vous relisez et validez
+                  en 2 clics sur WhatsApp ou Telegram.
                 </p>
               </div>
 
@@ -198,7 +196,7 @@ export function ReseauxLandingView({ onNavigate }: ReseauxLandingViewProps) {
                       })
                     }
                   >
-                    Générer mon planning
+                    Sécuriser mon planning
                     <ArrowRight className="h-4 w-4" />
                   </Button>
                 </div>
@@ -268,13 +266,13 @@ export function ReseauxLandingView({ onNavigate }: ReseauxLandingViewProps) {
         <div className="cx-container py-16 sm:py-20 space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl">
-              <SectionKicker>Simulateur de planning annuel</SectionKicker>
+              <SectionKicker>Ne ratez plus une seule vente</SectionKicker>
               <h2 className="cx-h2 mt-2">
-                Explorez les 10 marronniers programmés automatiquement pour votre secteur.
+                Les 10 dates que vos clientes attendent — déjà prêtes pour votre métier.
               </h2>
               <p className="mt-2 text-[15px] text-[var(--muted)] leading-relaxed">
-                Chaque entrée crée un brouillon daté à votre fuseau local, avec source affichée et
-                statut traçable avant toute publication.
+                Fini d’annoncer vos offres la veille au soir : chaque date arrive à votre fuseau
+                local, avec sa source vérifiée et votre validation avant envoi.
               </p>
             </div>
 
@@ -388,9 +386,9 @@ export function ReseauxLandingView({ onNavigate }: ReseauxLandingViewProps) {
       <section className="border-b border-[var(--hair)] bg-[var(--page)]">
         <div className="cx-container py-16 sm:py-20 space-y-10">
           <div className="max-w-2xl">
-            <SectionKicker>Comment ça fonctionne</SectionKicker>
+            <SectionKicker>Zéro prise de tête</SectionKicker>
             <h2 className="cx-h2 mt-2">
-              De votre kit de marque à un calendrier annuel prêt à valider.
+              De la page oubliée à une présence régulière qui rassure vos clients.
             </h2>
           </div>
 
@@ -422,9 +420,9 @@ export function ReseauxLandingView({ onNavigate }: ReseauxLandingViewProps) {
         <div className="cx-container py-16 sm:py-20 space-y-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <SectionKicker>Quatre réseaux, une seule ligne éditoriale</SectionKicker>
+              <SectionKicker>Moins d’effort, plus de cohérence</SectionKicker>
               <h2 className="cx-h2 mt-2">
-                Chaque réseau reçoit le bon format, au bon horaire local.
+                Arrêtez de réécrire le même post pour quatre réseaux différents.
               </h2>
             </div>
             <span className="font-mono text-[12px] text-[var(--muted)]">

@@ -91,26 +91,26 @@ const SUPPORT_CARDS = [
 const STEPS = [
   {
     icon: Palette,
-    title: 'Votre kit de marque',
-    desc: 'Couleurs, police, ton et logo — en 5 minutes, une seule fois.',
+    title: 'Vous n’expliquez plus vos couleurs',
+    desc: 'Fini de renvoyer votre logo dix fois : votre identité est posée en 5 minutes et ne bouge plus.',
     tint: 'var(--peach)',
   },
   {
     icon: Calendar,
-    title: 'Vos dates qui comptent',
-    desc: 'Tabaski, Korité, fête des mères, rentrée : 10 marronniers prêts.',
+    title: 'Vous ne ratez plus une date clé',
+    desc: 'Tabaski, Korité, 8 mars, rentrée : vous êtes prévenu(e) des semaines avant, pas la veille.',
     tint: 'var(--rose)',
   },
   {
     icon: ShieldCheck,
-    title: 'Votre validation',
-    desc: 'Vous validez ou refusez. Rien ne part sans vous.',
+    title: 'Rien ne sort sans votre « OK »',
+    desc: 'On vous envoie l’aperçu sur WhatsApp ou Telegram. Vous validez en 2 secondes — c’est réglé.',
     tint: 'var(--sage)',
   },
   {
     icon: Layers,
-    title: 'Vos supports déclinés',
-    desc: "Réseaux, t-shirts, casquettes, tote bags et kakemonos — même charte.",
+    title: 'Vos objets suivent enfin vos posts',
+    desc: 'Plus besoin de payer un graphiste à part pour le t-shirt, le tote bag ou le kakémono du salon.',
     tint: 'var(--sun)',
   },
 ];
@@ -168,12 +168,12 @@ const AFTER_CREALUX: [string, string][] = [
 
 const REF_FAQS: [string, string][] = [
   [
-    "Qu'est-ce que Créalux ?",
-    'Un studio de marque et de contenu en abonnement : vous configurez votre marque une fois, la plateforme prépare vos contenus et votre planning.',
+    'Concrètement, ça m’enlève quoi comme charge ?',
+    'Plus besoin de passer vos dimanches sur Canva, de relancer un freelance ou d’envoyer cinq messages pour un fichier d’impression. Vos visuels et votre planning sont prêts à valider depuis votre téléphone.',
   ],
   [
-    'Est-ce que quelque chose est publié sans moi ?',
-    'Jamais. Chaque contenu passe par votre validation, et chaque étape est tracée.',
+    'Est-ce que quelque chose peut partir sans mon accord ?',
+    'Jamais. Chaque post passe par votre « OK » — dans votre espace ou via votre message WhatsApp / Telegram — et chaque validation reste tracée.',
   ],
   [
     "D'où viennent les dates du planning ?",
@@ -232,23 +232,25 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
                 ))}
               </div>
               <p className="text-[13px] sm:text-sm text-[var(--muted)] leading-snug">
-                Pensé pour les créatrices et marques de Dakar, Abidjan, Ouaga &amp; la diaspora
+                Pour celles et ceux qui gèrent leur boutique le jour… et leur com’ à minuit
               </p>
             </div>
 
             <h1 className="cx-hero-title">
-              Votre marque, <span className="cx-hl">partout</span> où l&apos;on vous voit.
+              Arrêtez de courir après vos posts{' '}
+              <span className="cx-hl">et vos imprimeurs.</span>
             </h1>
 
             <p className="text-[var(--muted)] mt-6 max-w-lg text-[17px] leading-relaxed">
-              Une seule charte, déclinée sur vos réseaux sociaux, vos t-shirts, casquettes, tote
-              bags et kakemonos. Vous validez, on s&apos;occupe du reste.
+              Plus de dimanches perdus sur Canva, plus de fêtes ratées la veille de Tabaski, plus de
+              fichiers refusés par l’atelier. Tout sort déjà à vos couleurs — et vous validez en 2
+              minutes sur WhatsApp ou Telegram.
             </p>
 
             {/* 01 · Choisissez votre secteur panel */}
             <div className="mt-8 cx-panel rounded-[20px] border border-[var(--hair-strong)] bg-[var(--panel)] p-4 sm:p-5 w-full max-w-xl">
               <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--muted)] mb-3">
-                01 · Choisissez votre secteur
+                01 · Quel est votre quotidien ?
               </p>
               <div className="grid grid-cols-2 gap-2">
                 {VERTICAL_ORDER.map((id) => {
@@ -292,7 +294,7 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
                   })
                 }
               >
-                Commencer — {VERTICALS[selectedVertical].label}
+                Je soulage ma com’ — {VERTICALS[selectedVertical].label}
               </Button>
             </div>
           </div>
@@ -370,11 +372,13 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
       <section id="supports" className="py-14 sm:py-20">
         <div className="cx-container">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <EyebrowPill>Supports créatifs &amp; branding</EyebrowPill>
-            <h2 className="cx-h2 mt-4">Une identité, tous vos supports.</h2>
+            <EyebrowPill>Fini le bricolage visuel</EyebrowPill>
+            <h2 className="cx-h2 mt-4">
+              Vos clientes voient une vraie marque — en ligne comme en boutique.
+            </h2>
             <p className="text-[var(--muted)] mt-3">
-              Ce que vos clientes voient en ligne, elles le retrouvent sur vos t-shirts, vos sacs et
-              vos stands.
+              Fini le logo pixélisé sur le sac ou le post Instagram qui ne ressemble pas à votre
+              devanture.
             </p>
           </div>
 
@@ -435,11 +439,11 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
             >
               <div>
                 <p className="cx-display text-2xl font-bold leading-tight">
-                  Et demain : flyers, cartes de visite, packaging.
+                  Votre imprimeur réclame encore le « bon fichier » ?
                 </p>
                 <p className="text-sm mt-1 opacity-80">
-                  Testez déjà votre propre logo sur tote bag, t-shirt, casquette et kakémono depuis
-                  votre kit de marque.
+                  Visualisez votre logo sur tote bag, t-shirt, casquette et kakémono, puis
+                  transmettez la planche BAT prête à tirer par WhatsApp ou Telegram.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2 shrink-0">
@@ -467,8 +471,8 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
       <section className="py-12 sm:py-16">
         <div className="cx-container">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <EyebrowPill>Comment ça marche</EyebrowPill>
-            <h2 className="cx-h2 mt-4">Quatre étapes, une seule validation : la vôtre.</h2>
+            <EyebrowPill>Fini les allers-retours</EyebrowPill>
+            <h2 className="cx-h2 mt-4">Vous créez votre marque. Nous vous rendons vos soirées.</h2>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -499,8 +503,8 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
       <section className="py-12 sm:py-16">
         <div className="cx-container">
           <div className="max-w-2xl mb-10">
-            <EyebrowPill>Elles et ils créent</EyebrowPill>
-            <h2 className="cx-h2 mt-4">Des marques portées par des visages.</h2>
+            <EyebrowPill>Celles et ceux qui ont soufflé</EyebrowPill>
+            <h2 className="cx-h2 mt-4">Ils ont arrêté de faire leur com’ la nuit.</h2>
             <p className="text-[var(--muted)] mt-3">
               Exemples de profils accompagnés — témoignages illustratifs.
             </p>
@@ -534,8 +538,8 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
       <section className="py-12 sm:py-16">
         <div className="cx-container">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <EyebrowPill>Avant / après</EyebrowPill>
-            <h2 className="cx-h2 mt-4">Sept allers-retours avec l&apos;agence — ou Créalux.</h2>
+            <EyebrowPill>Le coût caché de la débrouille</EyebrowPill>
+            <h2 className="cx-h2 mt-4">Attendre l&apos;agence 12 jours — ou souffler enfin.</h2>
           </div>
 
           <div className="cx-panel rounded-[20px] border border-[var(--hair-strong)] bg-[var(--panel)] p-2 max-w-3xl mx-auto">
@@ -585,8 +589,8 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
       <section className="py-12 sm:py-16">
         <div className="cx-container">
           <div className="max-w-2xl mb-10">
-            <EyebrowPill>Secteurs</EyebrowPill>
-            <h2 className="cx-h2 mt-4">Quatre métiers, quatre calendriers.</h2>
+            <EyebrowPill>Votre métier</EyebrowPill>
+            <h2 className="cx-h2 mt-4">Vous avez vos urgences. On les connaît déjà.</h2>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -635,9 +639,9 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
           >
             <div>
               <EyebrowPill>Programme fondateurs</EyebrowPill>
-              <h2 className="cx-h2 mt-4">20 places à −30 % à vie.</h2>
+              <h2 className="cx-h2 mt-4">20 places à −30 % à vie — sans budget agence.</h2>
               <p className="mt-2 text-sm text-[var(--ink)]/80">
-                Réservé aux premiers abonnés, tous secteurs confondus.
+                Pour celles et ceux qui veulent arrêter de sacrifier leurs week-ends sur leur com’.
               </p>
             </div>
             <div className="cx-mono-data md:text-right">
@@ -654,8 +658,8 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
       <section className="py-12 sm:py-16">
         <div className="cx-container">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <EyebrowPill>Tarifs</EyebrowPill>
-            <h2 className="cx-h2 mt-4">Tout ce qu&apos;une marque publie, compté.</h2>
+            <EyebrowPill>Tarifs transparents</EyebrowPill>
+            <h2 className="cx-h2 mt-4">Moins cher qu&apos;un seul devis freelance. Sans surprise.</h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-4">
@@ -777,9 +781,9 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
           >
             <div className="p-8 sm:p-12 flex flex-col justify-center">
               <h2 className="cx-hero-title">
-                Votre marque.
+                Ne laissez plus votre image
                 <br />
-                <span className="cx-hl">Validée par vous.</span>
+                <span className="cx-hl">freiner vos ventes.</span>
               </h2>
               <Button
                 variant="primary"
@@ -787,7 +791,7 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
                 className="mt-8 self-start"
                 onClick={() => onNavigate({ zone: 'auth', page: 'auth', mode: 'signup' })}
               >
-                Créer mon kit de marque
+                Reprendre la main sur ma marque
               </Button>
             </div>
             <img

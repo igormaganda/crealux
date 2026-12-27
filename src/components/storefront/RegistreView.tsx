@@ -24,15 +24,15 @@ export function RegistreView({ plans, onNavigate }: RegistreViewProps) {
     <div className="bg-[var(--page)] text-[var(--ink)]">
       <section className="border-b border-[var(--hair)]">
         <div className="cx-container py-14 sm:py-16">
-          <SectionKicker>Registre public des tarifs · v3</SectionKicker>
+          <SectionKicker>Tarifs clairs · Zéro devis flou</SectionKicker>
           <h1 className="cx-hero-title mt-3">
-            Douze formules.
+            Fini les devis qui doublent.
             <br />
-            Prix affiché = prix payé.
+            Vous savez ce que vous payez.
           </h1>
           <p className="mt-4 max-w-2xl text-[15px] text-[var(--muted)] leading-relaxed">
-            Les quatre secteurs et leurs trois formules sont listés côte à côte en € et FCFA.
-            Toute mise à jour tarifaire depuis le backoffice est versionnée et immédiatement reflétée ici.
+            Comparez les douze formules côte à côte en € et en FCFA avant de vous engager. Aucun
+            frais caché, aucun appel commercial obligatoire.
           </p>
 
           <div className="mt-6 rounded-[10px] border border-[var(--hair-strong)] bg-[var(--panel)] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">

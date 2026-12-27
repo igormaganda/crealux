@@ -10,25 +10,25 @@ const SECTOR_SUPPORT_PRESETS: Record<VerticalId, { name: string; city: string; c
     name: 'Maison Karité',
     city: 'DAKAR',
     color: '#2E231D',
-    heading: 'Vos posts beauté et vos supports boutique (tote bag, t-shirt, casquette, kakémono).',
+    heading: 'Vos clientes achètent aussi avec les yeux : des posts soignés et des sacs à la hauteur de vos soins.',
   },
   mode: {
     name: 'Atelier Ndar',
     city: 'SAINT-LOUIS',
     color: '#8C4324',
-    heading: 'Lookbooks digitaux et pièces de marque (tote bag, t-shirt, casquette, kakémono).',
+    heading: 'Plus de drop annoncé à la hâte : votre collection sort belle sur le feed, en boutique et sur vos pièces.',
   },
   associations: {
     name: 'Espoir Sahel',
     city: 'OUAGADOUGOU',
     color: '#2B3B35',
-    heading: 'Visuels de collecte et supports terrain (tote bag, t-shirt bénévoles, casquette, kakémono).',
+    heading: 'Des donateurs qui font confiance dès le premier regard — en ligne comme sur vos stands.',
   },
   commerces: {
     name: 'Boutique Teranga',
     city: 'ABIDJAN',
     color: '#3B4236',
-    heading: 'Publications locales et objets clients (tote bag, t-shirt équipe, casquette, kakémono).',
+    heading: 'Ne perdez plus de ventes parce que votre page dort ou que vos horaires de fête sont introuvables.',
   },
 };
 
@@ -181,8 +181,8 @@ export function VerticalLandingView({ verticalId, plans, onNavigate }: VerticalL
         <div className="cx-container py-14 sm:py-16">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <SectionKicker>Vitrine sectorielle</SectionKicker>
-              <h2 className="cx-h2 mt-2">Trois formats types prêts à valider.</h2>
+              <SectionKicker>Fini la page blanche</SectionKicker>
+              <h2 className="cx-h2 mt-2">Ce qui est déjà prêt à valider pour vous.</h2>
             </div>
             <span className="font-mono text-[12px] text-[var(--muted)]">
               Charte du client appliquée · Jamais celle de Créalux
@@ -241,7 +241,7 @@ export function VerticalLandingView({ verticalId, plans, onNavigate }: VerticalL
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <SectionKicker>Marronniers {vertical.label}</SectionKicker>
-              <h2 className="cx-h2 mt-2">Dix dates locales sourcées incluses.</h2>
+              <h2 className="cx-h2 mt-2">Les 10 temps forts que vous ne raterez plus.</h2>
             </div>
             <span className="font-mono text-[12px] text-[var(--muted)]">
               Aucune date inventée · Source affichée
