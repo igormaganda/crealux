@@ -33,6 +33,7 @@ import {
   triggerIcsDownload,
   triggerMonthlyPackZip,
 } from '../../utils/messagingAndExports';
+import { SocialBrandGlyph } from '../storefront/SocialEcosystemSection';
 import { Button, EmptyBlock, ErrorBlock, SectionKicker } from '../ui/Primitives';
 
 interface MessagingHubViewProps {
@@ -282,11 +283,11 @@ export function MessagingHubView({
 
       {/* Honest connector status cards */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="rounded-[12px] border border-[var(--hair-strong)] bg-[var(--panel)] p-5 space-y-3">
+        <div className="rounded-[16px] border border-[var(--hair-strong)] bg-[var(--panel)] p-5 space-y-3">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <div className="h-9 w-9 rounded-[10px] bg-[#E3F5E9] border border-[#1E7E45]/25 flex items-center justify-center text-[#1B6E3C]">
-                <MessageCircle className="h-4.5 w-4.5" />
+              <div className="h-10 w-10 rounded-[12px] bg-[#E3F5E9] border border-[#1E7E45]/25 flex items-center justify-center">
+                <SocialBrandGlyph id="whatsapp" className="h-5 w-5" />
               </div>
               <div>
                 <h2 className="text-[16px] font-semibold">WhatsApp</h2>
@@ -300,7 +301,7 @@ export function MessagingHubView({
               Priorité #1
             </span>
           </div>
-          <div className="rounded-[8px] border border-[var(--hair)] bg-[var(--page)] p-3 font-mono text-[11px] text-[var(--muted)] space-y-1">
+          <div className="rounded-[10px] border border-[var(--hair)] bg-[var(--page)] p-3 font-mono text-[11px] text-[var(--muted)] space-y-1">
             <div className="text-[var(--ink)] font-medium">
               Envoi 1-clic vers {settings.whatsappPhone}
             </div>
@@ -308,11 +309,11 @@ export function MessagingHubView({
           </div>
         </div>
 
-        <div className="rounded-[12px] border border-[var(--hair-strong)] bg-[var(--panel)] p-5 space-y-3">
+        <div className="rounded-[16px] border border-[var(--hair-strong)] bg-[var(--panel)] p-5 space-y-3">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <div className="h-9 w-9 rounded-[10px] bg-[#E4F0FA] border border-[#1D6DA8]/25 flex items-center justify-center text-[#1A5E91]">
-                <Send className="h-4.5 w-4.5" />
+              <div className="h-10 w-10 rounded-[12px] bg-[#E4F0FA] border border-[#1D6DA8]/25 flex items-center justify-center">
+                <SocialBrandGlyph id="telegram" className="h-5 w-5" />
               </div>
               <div>
                 <h2 className="text-[16px] font-semibold">Telegram</h2>

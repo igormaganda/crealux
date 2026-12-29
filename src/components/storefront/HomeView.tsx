@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Calendar,
   CalendarPlus,
@@ -211,6 +211,13 @@ function EyebrowPill({ children }: { children: React.ReactNode }) {
   return <span className="cx-eyebrow-pill">{children}</span>;
 }
 
+const HERO_OUTCOMES = [
+  'attirer plus de clients.',
+  'multiplier vos ventes.',
+  'vendre à chaque fête.',
+  'fidéliser votre public.',
+] as const;
+
 export function HomeView({
   plans = INITIAL_PLANS,
   onNavigate,
@@ -219,6 +226,20 @@ export function HomeView({
   const [selectedVertical, setSelectedVertical] = useState<VerticalId>('beaute');
   const [compareTab, setCompareTab] = useState<'agence' | 'crealux'>('crealux');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [outcomeIndex, setOutcomeIndex] = useState<number>(0);
+
+  useEffect(() => {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setOutcomeIndex((prev) => (prev + 1) % HERO_OUTCOMES.length);
+    }, 2800);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const beautePlans = plans.filter((p) => p.vertical === 'beaute');
   const compareRows = compareTab === 'agence' ? BEFORE_AGENCE : AFTER_CREALUX;
@@ -259,10 +280,34 @@ export function HomeView({
             </div>
 
             <h1 className="cx-hero-title">
-              Gérez votre business. On
+              Publiez sans effort pour
               <br />
-              <span className="cx-hl">s’occupe de tout.</span>
+              <span
+                key={outcomeIndex}
+                className="cx-hl cx-slot-in min-h-[1.1em]"
+                aria-live="polite"
+              >
+                {HERO_OUTCOMES[outcomeIndex]}
+              </span>
             </h1>
+
+            <div className="mt-3 flex items-center gap-1.5" role="tablist" aria-label="Variantes du bénéfice">
+              {HERO_OUTCOMES.map((label, idx) => (
+                <button
+                  key={label}
+                  type="button"
+                  role="tab"
+                  aria-selected={outcomeIndex === idx}
+                  aria-label={`Afficher : Publiez sans effort pour ${label}`}
+                  onClick={() => setOutcomeIndex(idx)}
+                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                    outcomeIndex === idx
+                      ? 'w-6 bg-[var(--cta)]'
+                      : 'w-2 bg-[var(--hair-strong)] hover:bg-[var(--muted)]'
+                  }`}
+                />
+              ))}
+            </div>
 
             <p className="text-[var(--muted)] mt-6 max-w-lg text-[17px] leading-relaxed">
               Posts, carrousels promo, dates locales, tote bags et kakémonos : chaque visuel est

@@ -1,6 +1,14 @@
 import { useState } from 'react';
-import { Trash2, Edit3, Check, MessageCircle, Send, ArrowRight } from 'lucide-react';
+import {
+  ArrowRight,
+  Check,
+  Edit3,
+  ShieldCheck,
+  Trash2,
+} from 'lucide-react';
 import { ChannelId, MessagingSettings, SocialConnector, ViewDataState } from '../../types';
+import { PLATFORM_SPECS } from '../../utils/campaignFormats';
+import { SocialBrandGlyph } from '../storefront/SocialEcosystemSection';
 import { Button, EmptyBlock, ErrorBlock, SectionKicker } from '../ui/Primitives';
 
 interface ReseauxViewProps {
@@ -12,6 +20,13 @@ interface ReseauxViewProps {
   onOpenMessaging?: () => void;
   onToast: (msg: string) => void;
 }
+
+const CHANNEL_ACCENT_BG: Record<ChannelId, string> = {
+  Facebook: 'bg-[#EEF4FC] border-[#1877F2]/20',
+  Instagram: 'bg-[#FDF0F5] border-[#E4405F]/20',
+  TikTok: 'bg-[#F2F2F2] border-black/15',
+  LinkedIn: 'bg-[#EDF4FA] border-[#0A66C2]/20',
+};
 
 export function ReseauxView({
   connectors,
@@ -36,6 +51,9 @@ export function ReseauxView({
     );
   }
 
+  const connectedCount = connectors.filter((c) => c.connected).length;
+  const declaredCount = connectors.filter((c) => Boolean(c.handle?.trim())).length;
+
   const startEdit = (c: SocialConnector) => {
     setEditing(c.channel);
     setHandleDraft(c.handle);
@@ -53,58 +71,104 @@ export function ReseauxView({
 
   return (
     <div className="space-y-6">
-      <div>
-        <SectionKicker>État réel des connecteurs</SectionKicker>
-        <h1 className="cx-h2 mt-1">Réseaux sociaux</h1>
-        <p className="mt-1 text-[14px] text-[var(--muted)]">
-          Aucun badge décoratif : seul un connecteur vérifié affiche un point actif. Les autres
-          indiquent la raison exacte et restent utilisables en export manuel.
-        </p>
-      </div>
+      {/* Header + quick summary */}
+      <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div className="max-w-2xl">
+          <SectionKicker>État réel des connecteurs · Zéro badge fictif</SectionKicker>
+          <h1 className="cx-h2 mt-1">Réseaux sociaux</h1>
+          <p className="mt-1 text-[14px] text-[var(--muted)] leading-relaxed">
+            Seul un connecteur vérifié affiche un point actif. Les autres indiquent la raison
+            exacte et restent immédiatement exploitables en export manuel.
+          </p>
+        </div>
 
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="rounded-[12px] border border-[var(--hair-strong)] bg-[var(--panel)] px-3.5 py-2 font-mono text-[11px] flex items-center gap-2">
+            <span className="text-[var(--muted)]">DÉCLARÉS</span>
+            <span className="font-semibold text-[var(--ink)]">
+              {declaredCount} / {connectors.length}
+            </span>
+          </div>
+          <div className="rounded-[12px] border border-[var(--hair-strong)] bg-[var(--panel)] px-3.5 py-2 font-mono text-[11px] flex items-center gap-2">
+            <span
+              className={`h-2 w-2 rounded-full ${
+                connectedCount > 0 ? 'bg-[#1B7A43]' : 'bg-[var(--flag)]'
+              }`}
+              aria-hidden="true"
+            />
+            <span className="font-semibold text-[var(--ink)]">
+              {connectedCount} API active{connectedCount > 1 ? 's' : ''}
+            </span>
+          </div>
+        </div>
+      </header>
+
+      {/* Connector cards with official social glyphs */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {connectors.map((c) => {
           const isEditing = editing === c.channel;
+          const spec = PLATFORM_SPECS[c.channel];
           return (
             <div
               key={c.channel}
-              className="rounded-[12px] border border-[var(--hair-strong)] bg-[var(--panel)] p-5 space-y-4"
+              className="rounded-[18px] border border-[var(--hair-strong)] bg-[var(--panel)] p-5 sm:p-6 flex flex-col justify-between gap-4"
             >
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <div className="text-[17px] font-semibold">{c.channel}</div>
-                  <div className="mt-1 inline-flex items-center gap-2 font-mono text-[11px] uppercase">
-                    {c.connected ? (
-                      <>
+              <div className="space-y-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div
+                      className={`h-11 w-11 rounded-[14px] border flex items-center justify-center shrink-0 ${CHANNEL_ACCENT_BG[c.channel]}`}
+                    >
+                      <SocialBrandGlyph id={spec.glyphId} className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h2 className="text-[17px] font-semibold text-[var(--ink)]">
+                          {c.channel}
+                        </h2>
+                        <span className="font-mono text-[10px] uppercase text-[var(--muted)]">
+                          {spec.defaultFormat}
+                        </span>
+                      </div>
+                      <div className="mt-1 inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase">
                         <span
-                          className="h-2 w-2 rounded-full bg-[var(--live)]"
+                          className={`h-2 w-2 rounded-full ${
+                            c.connected ? 'bg-[#1B7A43]' : 'bg-[var(--flag)]'
+                          }`}
                           aria-hidden="true"
                         />
-                        <span className="text-[var(--ink)]">{c.statusLabel}</span>
-                      </>
-                    ) : (
-                      <span className="text-[var(--flag)]">{c.statusLabel}</span>
-                    )}
+                        <span
+                          className={
+                            c.connected ? 'text-[#156436] font-semibold' : 'text-[var(--flag)]'
+                          }
+                        >
+                          {c.statusLabel}
+                        </span>
+                      </div>
+                    </div>
                   </div>
+                  <span className="font-mono text-[10px] text-[var(--muted)] shrink-0">
+                    Vérif. {c.lastCheck.slice(11)}
+                  </span>
                 </div>
-                <span className="font-mono text-[10px] text-[var(--muted)] shrink-0">
-                  Vérif. {c.lastCheck.slice(11)}
-                </span>
-              </div>
 
-              <div className="rounded-[8px] border border-[var(--hair)] bg-[var(--page)] p-3 font-mono text-[12px] text-[var(--muted)]">
-                {c.reason}
+                <div className="rounded-[10px] border border-[var(--hair)] bg-[var(--page)] p-3 font-mono text-[11.5px] text-[var(--muted)] leading-relaxed">
+                  {c.reason}
+                </div>
               </div>
 
               {isEditing ? (
-                <div className="space-y-3 pt-1">
+                <div className="space-y-3 pt-2 border-t border-[var(--hair)]">
                   <div>
-                    <label className="block text-[12px] font-medium mb-1">Compte déclaré (@pseudo)</label>
+                    <label className="block text-[12px] font-medium mb-1">
+                      Compte déclaré (@pseudo)
+                    </label>
                     <input
                       type="text"
                       value={handleDraft}
                       onChange={(e) => setHandleDraft(e.target.value)}
-                      className="h-[44px] w-full rounded-[8px] border border-[var(--hair-strong)] bg-[var(--page)] px-3 font-mono text-[13px]"
+                      placeholder={`@votremarque_${c.channel.toLowerCase()}`}
+                      className="h-[44px] w-full rounded-[10px] border border-[var(--hair-strong)] bg-[var(--page)] px-3 font-mono text-[13px]"
                     />
                   </div>
                   <div>
@@ -113,7 +177,8 @@ export function ReseauxView({
                       type="url"
                       value={urlDraft}
                       onChange={(e) => setUrlDraft(e.target.value)}
-                      className="h-[44px] w-full rounded-[8px] border border-[var(--hair-strong)] bg-[var(--page)] px-3 font-mono text-[12px]"
+                      placeholder="https://..."
+                      className="h-[44px] w-full rounded-[10px] border border-[var(--hair-strong)] bg-[var(--page)] px-3 font-mono text-[12px]"
                     />
                   </div>
                   <div className="flex gap-2">
@@ -127,13 +192,13 @@ export function ReseauxView({
                   </div>
                 </div>
               ) : (
-                <div className="flex items-center justify-between gap-3 pt-2 border-t border-[var(--hair)]">
+                <div className="flex items-center justify-between gap-3 pt-3 border-t border-[var(--hair)]">
                   <div className="min-w-0">
-                    <div className="font-mono text-[13px] text-[var(--ink)] truncate">
+                    <div className="font-mono text-[13px] font-medium text-[var(--ink)] truncate">
                       {c.handle || 'Non déclaré'}
                     </div>
                     <div className="font-mono text-[11px] text-[var(--muted)] truncate">
-                      {c.profileUrl || '—'}
+                      {c.profileUrl || 'Aucun lien enregistré'}
                     </div>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
@@ -149,7 +214,7 @@ export function ReseauxView({
                           onUpdateConnector(c.channel, { handle: '', profileUrl: '' });
                           onToast(`Compte déclaré retiré (${c.channel}).`);
                         }}
-                        className="inline-flex h-[36px] w-[36px] items-center justify-center rounded-[8px] border border-[var(--hair-strong)] text-[var(--muted)] hover:text-[var(--danger)] cursor-pointer"
+                        className="inline-flex h-[36px] w-[36px] items-center justify-center rounded-[10px] border border-[var(--hair-strong)] text-[var(--muted)] hover:text-[var(--danger)] cursor-pointer"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -162,43 +227,59 @@ export function ReseauxView({
         })}
       </div>
 
-      {/* Priority client messaging channels (honest status) */}
-      <section className="rounded-[12px] border border-[var(--hair-strong)] bg-[var(--panel)] p-5 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <SectionKicker>Messagerie prioritaire client</SectionKicker>
-            <h2 className="text-[17px] font-semibold mt-0.5">WhatsApp & Telegram</h2>
+      {/* Priority client messaging banner in signature dark-plum style */}
+      <section
+        className="rounded-[20px] border border-white/10 p-5 sm:p-6 space-y-4 text-[#FBF5EE]"
+        style={{
+          background:
+            'radial-gradient(circle at 90% 12%, rgba(255,106,43,0.20), transparent 45%), linear-gradient(160deg, #2D1728 0%, #241712 100%)',
+        }}
+      >
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#FFBE94]">
+              <ShieldCheck className="h-3.5 w-3.5" />
+              <span>Messagerie prioritaire client</span>
+            </div>
+            <h2 className="text-[20px] font-bold text-[#FBF5EE]">
+              WhatsApp &amp; Telegram pour valider sans friction
+            </h2>
           </div>
           {onOpenMessaging && (
             <Button variant="primary" size="sm" onClick={onOpenMessaging}>
-              Configurer & envoyer
+              Configurer &amp; envoyer
               <ArrowRight className="h-3.5 w-3.5" />
             </Button>
           )}
         </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div className="rounded-[10px] border border-[var(--hair)] bg-[var(--surface-soft)] p-3.5 space-y-1">
+          <div className="rounded-[12px] border border-white/12 bg-white/[0.06] p-4 space-y-1.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#155E34]">
-                <MessageCircle className="h-4 w-4" />
+              <span className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#FBF5EE]">
+                <SocialBrandGlyph id="whatsapp" className="h-5 w-5" />
                 WhatsApp
               </span>
-              <span className="font-mono text-[10px] uppercase text-[#155E34]">wa.me actif</span>
+              <span className="rounded-full bg-[#25D366]/20 border border-[#25D366]/40 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#8DF0B2]">
+                wa.me actif
+              </span>
             </div>
-            <div className="font-mono text-[11px] text-[var(--muted)]">
-              Numéro : {messaging?.whatsappPhone || '+221 77 412 88 90'} · API Cloud webhook en attente.
+            <div className="font-mono text-[11px] text-[#FBF5EE]/70">
+              {messaging?.whatsappPhone || '+221 77 412 88 90'} · API Cloud webhook en attente.
             </div>
           </div>
-          <div className="rounded-[10px] border border-[var(--hair)] bg-[var(--surface-soft)] p-3.5 space-y-1">
+          <div className="rounded-[12px] border border-white/12 bg-white/[0.06] p-4 space-y-1.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#165380]">
-                <Send className="h-4 w-4" />
+              <span className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#FBF5EE]">
+                <SocialBrandGlyph id="telegram" className="h-5 w-5" />
                 Telegram
               </span>
-              <span className="font-mono text-[10px] uppercase text-[#165380]">t.me actif</span>
+              <span className="rounded-full bg-[#229ED9]/20 border border-[#229ED9]/40 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#9AD9FA]">
+                t.me actif
+              </span>
             </div>
-            <div className="font-mono text-[11px] text-[var(--muted)]">
-              Canal : @{messaging?.telegramHandle || 'atelierkarite_dakar'} · Bot Token non configuré.
+            <div className="font-mono text-[11px] text-[#FBF5EE]/70">
+              @{messaging?.telegramHandle || 'atelierkarite_dakar'} · Bot Token non configuré.
             </div>
           </div>
         </div>
