@@ -276,3 +276,54 @@ export interface MessageLogEntry {
   createdAt: string;
   mode: 'lien_direct' | 'copie' | 'simulation_commande';
 }
+
+export interface PlatformConfig {
+  brandName: string;
+  supportEmail: string;
+  defaultTimezone: TimezoneId;
+  foundersOfferEnabled: boolean;
+  foundersDiscountPct: number;
+  foundersSlotsTotal: number;
+  foundersSlotsUsed: number;
+  publicSignupsEnabled: boolean;
+  maintenanceMode: boolean;
+  maintenanceMessage: string;
+  stripeEnabled: boolean;
+  waveEnabled: boolean;
+  orangeMoneyEnabled: boolean;
+  defaultEngine: 'IA' | 'REPLI DÉTERMINISTE';
+  monthlyAiBudgetEur: number;
+  humanValidationRequired: boolean;
+}
+
+export interface SeoPageConfig {
+  id: string;
+  routeLabel: string;
+  path: string;
+  title: string;
+  description: string;
+  ogImage: string;
+  indexable: boolean;
+  updatedAt: string;
+}
+
+export interface PromoCodeItem {
+  id: string;
+  code: string;
+  discountType: 'percent' | 'fixed_eur';
+  discountValue: number;
+  targetVertical: 'all' | VerticalId;
+  uses: number;
+  maxUses: number;
+  expiresAt: string;
+  active: boolean;
+}
+
+export interface RevenueMonthPoint {
+  month: string;
+  revenueEur: number;
+  revenueFcfa: number;
+  signups: number;
+  churned: number;
+}
+
