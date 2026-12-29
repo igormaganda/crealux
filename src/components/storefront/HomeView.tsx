@@ -109,26 +109,26 @@ const SUPPORT_CARDS = [
 const STEPS = [
   {
     icon: Palette,
-    title: 'Vous n’expliquez plus vos couleurs',
-    desc: 'Fini de renvoyer votre logo dix fois : votre identité est posée en 5 minutes et ne bouge plus.',
+    title: '01 · Posez votre charte.',
+    desc: 'Logo, couleurs, ton. Une seule fois. Ensuite, tout sort à votre image.',
     tint: 'var(--peach)',
   },
   {
     icon: Calendar,
-    title: 'Vous ne ratez plus une date clé',
-    desc: 'Tabaski, Korité, 8 mars, rentrée : vous êtes prévenu(e) des semaines avant, pas la veille.',
+    title: '02 · On s’occupe de tout.',
+    desc: 'Posts, carrousels promo, Tabaski, Korité, 8 mars. Préparés, calibrés, datés. Pour vous.',
     tint: 'var(--rose)',
   },
   {
     icon: ShieldCheck,
-    title: 'Rien ne sort sans votre « OK »',
-    desc: 'On vous envoie l’aperçu sur WhatsApp ou Telegram. Vous validez en 2 secondes — c’est réglé.',
+    title: '03 · Validez sur WhatsApp.',
+    desc: 'Un aperçu arrive sur WhatsApp ou Telegram. Un « OK ». C’est programmé.',
     tint: 'var(--sage)',
   },
   {
     icon: Layers,
-    title: 'Vos objets suivent enfin vos posts',
-    desc: 'Plus besoin de payer un graphiste à part pour le t-shirt, le tote bag ou le kakémono du salon.',
+    title: '04 · Diffusez partout.',
+    desc: 'Facebook, Instagram, TikTok — et vos sacs, t-shirts, kakémonos prêts à imprimer.',
     tint: 'var(--sun)',
   },
 ];
@@ -259,14 +259,15 @@ export function HomeView({
             </div>
 
             <h1 className="cx-hero-title">
-              Arrêtez de courir après vos posts{' '}
-              <span className="cx-hl">et vos imprimeurs.</span>
+              Gérez votre business. On
+              <br />
+              <span className="cx-hl">s’occupe de tout.</span>
             </h1>
 
             <p className="text-[var(--muted)] mt-6 max-w-lg text-[17px] leading-relaxed">
-              Plus de dimanches perdus sur Canva, plus de fêtes ratées la veille de Tabaski, plus de
-              fichiers refusés par l’atelier. Tout sort déjà à vos couleurs — et vous validez en 2
-              minutes sur WhatsApp ou Telegram.
+              Posts, carrousels promo, dates locales, tote bags et kakémonos : chaque visuel est
+              préparé, calibré et daté à vos couleurs.{' '}
+              <strong className="text-[var(--ink)]">Ouvrez WhatsApp. Validez. Publiez.</strong>
             </p>
 
             {/* 01 · Choisissez votre secteur panel */}
@@ -302,7 +303,7 @@ export function HomeView({
                   );
                 })}
               </div>
-              <div className="mt-3 flex flex-col sm:flex-row gap-2">
+              <div className="mt-3 flex flex-col gap-2">
                 <Button
                   variant="primary"
                   size="md"
@@ -322,10 +323,10 @@ export function HomeView({
                   <button
                     type="button"
                     onClick={onLaunchCampaign}
-                    className="h-[44px] px-4 rounded-full border border-[var(--hair-strong)] bg-[var(--page)] hover:bg-[var(--hover)] text-[13px] font-medium text-[var(--ink)] inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer shrink-0"
+                    className="h-[44px] w-full px-4 rounded-full border border-[var(--hair-strong)] bg-[var(--page)] hover:bg-[var(--hover)] text-[13px] font-medium text-[var(--ink)] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                   >
-                    <CalendarPlus className="h-4 w-4 text-[var(--cta)]" />
-                    Lancer une campagne
+                    <CalendarPlus className="h-4 w-4 text-[var(--cta)] shrink-0" />
+                    <span>Lancer &amp; programmer une campagne</span>
                   </button>
                 )}
               </div>
@@ -449,13 +450,12 @@ export function HomeView({
       <section id="supports" className="py-[50px] sm:py-[50px]">
         <div className="cx-container">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <EyebrowPill>Fini le bricolage visuel</EyebrowPill>
+            <EyebrowPill>Une identité. Zéro effort.</EyebrowPill>
             <h2 className="cx-h2 mt-4">
-              Vos clientes voient une vraie marque — en ligne comme en boutique.
+              Vos réseaux et vos objets. Toujours alignés.
             </h2>
             <p className="text-[var(--muted)] mt-3">
-              Fini le logo pixélisé sur le sac ou le post Instagram qui ne ressemble pas à votre
-              devanture.
+              Une seule charte. Déclinée automatiquement sur Instagram, Facebook, TikTok et vos supports boutique.
             </p>
           </div>
 
@@ -581,8 +581,8 @@ export function HomeView({
       <section className="py-12 sm:py-[50px]">
         <div className="cx-container">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <EyebrowPill>Fini les allers-retours</EyebrowPill>
-            <h2 className="cx-h2 mt-4">Vous créez votre marque. Nous vous rendons vos soirées.</h2>
+            <EyebrowPill>Comment ça marche</EyebrowPill>
+            <h2 className="cx-h2 mt-4">Posez votre marque. On s’occupe de tout.</h2>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -613,8 +613,8 @@ export function HomeView({
       <section className="py-12 sm:py-[50px]">
         <div className="cx-container">
           <div className="max-w-2xl mb-10">
-            <EyebrowPill>Celles et ceux qui ont soufflé</EyebrowPill>
-            <h2 className="cx-h2 mt-4">Ils ont arrêté de faire leur com’ la nuit.</h2>
+            <EyebrowPill>Ils ne gèrent plus seuls</EyebrowPill>
+            <h2 className="cx-h2 mt-4">Leur marque tourne. Sans y passer la nuit.</h2>
             <p className="text-[var(--muted)] mt-3">
               Exemples de profils accompagnés — témoignages illustratifs.
             </p>
@@ -648,8 +648,8 @@ export function HomeView({
       <section className="py-12 sm:py-[50px]">
         <div className="cx-container">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <EyebrowPill>Le coût caché de la débrouille</EyebrowPill>
-            <h2 className="cx-h2 mt-4">Attendre l&apos;agence 12 jours — ou souffler enfin.</h2>
+            <EyebrowPill>Simple. Rapide. Sans agence.</EyebrowPill>
+            <h2 className="cx-h2 mt-4">12 jours d’agence — ou 2 clics avec nous.</h2>
           </div>
 
           <div
@@ -663,7 +663,7 @@ export function HomeView({
               {(
                 [
                   ['agence', "Avec l'agence"],
-                  ['crealux', 'Créalux s’occupe de tout'],
+                  ['crealux', 'On s’occupe de tout'],
                 ] as const
               ).map(([key, label]) => (
                 <button
@@ -707,8 +707,8 @@ export function HomeView({
       <section className="py-12 sm:py-[50px]">
         <div className="cx-container">
           <div className="max-w-2xl mb-10">
-            <EyebrowPill>Votre métier</EyebrowPill>
-            <h2 className="cx-h2 mt-4">Vous avez vos urgences. On les connaît déjà.</h2>
+            <EyebrowPill>Votre secteur</EyebrowPill>
+            <h2 className="cx-h2 mt-4">Votre métier. Déjà prêt.</h2>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -757,9 +757,9 @@ export function HomeView({
           >
             <div>
               <EyebrowPill>Programme fondateurs</EyebrowPill>
-              <h2 className="cx-h2 mt-4">20 places à −30 % à vie — sans budget agence.</h2>
+              <h2 className="cx-h2 mt-4">20 places à −30 %. À vie.</h2>
               <p className="mt-2 text-sm text-[var(--ink)]/80">
-                Pour celles et ceux qui veulent arrêter de sacrifier leurs week-ends sur leur com’.
+                Pour les marques qui délèguent dès aujourd’hui.
               </p>
             </div>
             <div className="cx-mono-data md:text-right">
@@ -777,7 +777,7 @@ export function HomeView({
         <div className="cx-container">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <EyebrowPill>Tarifs transparents</EyebrowPill>
-            <h2 className="cx-h2 mt-4">Moins cher qu&apos;un seul devis freelance. Sans surprise.</h2>
+            <h2 className="cx-h2 mt-4">Un prix clair. On fait le reste.</h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-4">
@@ -899,9 +899,9 @@ export function HomeView({
           >
             <div className="p-8 sm:p-12 flex flex-col justify-center">
               <h2 className="cx-hero-title">
-                Ne laissez plus votre image
+                Vous vendez. On
                 <br />
-                <span className="cx-hl">freiner vos ventes.</span>
+                <span className="cx-hl">s’occupe du reste.</span>
               </h2>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button

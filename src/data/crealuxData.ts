@@ -326,9 +326,9 @@ export const VERTICALS: Record<VerticalId, VerticalMeta> = {
     id: 'beaute',
     label: 'Beauté',
     monoLabel: 'BEAUTÉ',
-    shortPromise: 'Vos soins, vos posts, vos dates. Créalux s’occupe de tout.',
+    shortPromise: 'Vos soins, vos posts, vos dates. On s’occupe de tout.',
     heroLine1: 'Vos soins rayonnent.',
-    heroLine2: 'Créalux s’occupe du reste.',
+    heroLine2: 'On s’occupe du reste.',
     heroSub: 'Posez votre identité une fois. Lancements, rituels, avis clientes et supports boutique sortent prêts à vos couleurs. Ouvrez WhatsApp. Validez. Publiez.',
     ctaLabel: 'Lancer — Beauté',
     image: IMAGES.beaute,
@@ -397,7 +397,7 @@ export const VERTICALS: Record<VerticalId, VerticalMeta> = {
     shortPromise: 'Drops, précommandes Tabaski et lookbooks prêts avant l’heure.',
     heroLine1: 'Vos drops sortent à l’heure.',
     heroLine2: 'Sans y passer vos nuits.',
-    heroSub: 'Coupez. Livrez. Créalux prépare vos lancements, précommandes Tabaski et lookbooks des semaines avant. Ouvrez. Validez. Écoulez.',
+    heroSub: 'Coupez. Livrez. On prépare vos lancements, précommandes Tabaski et lookbooks des semaines avant. Ouvrez. Validez. Écoulez.',
     ctaLabel: 'Lancer — Mode',
     image: IMAGES.mode,
     sampleCaption: 'LOOKBOOK · 4:5 · IG · ATELIER NDAR',
@@ -464,7 +464,7 @@ export const VERTICALS: Record<VerticalId, VerticalMeta> = {
     monoLabel: 'ASSOCIATIONS',
     shortPromise: 'Appels aux dons, bilans et AG prêts à valider dès 19 €.',
     heroLine1: 'Agissez sur le terrain.',
-    heroLine2: 'Créalux gère votre image.',
+    heroLine2: 'On gère votre image.',
     heroSub: 'Pas de budget agence. Pas de bénévoles débordés. Appels aux dons, convocations d’AG et bilans prêts à valider à plusieurs — dès 19 € / 12 500 FCFA.',
     ctaLabel: 'Lancer — Associations',
     image: IMAGES.associations,
@@ -1404,7 +1404,7 @@ export const INITIAL_INCIDENTS: StaffIncident[] = [
 export const HOME_FAQ = [
   {
     q: 'Quelle est la différence avec une agence classique ou Canva ?',
-    a: 'Une agence facture souvent 300 à 500 K FCFA avec plusieurs jours d’allers-retours. Canva vous demande du temps et du sens graphique. Créalux applique votre charte automatiquement, cale vos contenus sur des dates réelles locales et soumet chaque post à votre validation en deux clics.',
+    a: 'Une agence facture souvent 300 à 500 K FCFA avec plusieurs jours d’allers-retours. Canva vous demande du temps et du sens graphique. On applique votre charte automatiquement, on cale vos contenus sur des dates réelles locales et on soumet chaque post à votre validation en deux clics.',
   },
   {
     q: 'Les deux devises (€ et FCFA) sont-elles vraiment fixes ?',

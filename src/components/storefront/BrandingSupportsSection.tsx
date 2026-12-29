@@ -130,7 +130,7 @@ export function BrandingSupportsSection({
             <SectionKicker>{kicker}</SectionKicker>
             <h2 className="cx-h2 mt-2">{heading}</h2>
             <p className="mt-3 text-[15px] text-[var(--muted)] leading-relaxed">
-              À partir d’un seul kit de marque, Créalux décline vos visuels digitaux et prépare vos
+              À partir d’un seul kit de marque, on décline vos visuels digitaux et on prépare vos
               maquettes prêtes pour l’impression et la broderie locale.
             </p>
           </div>

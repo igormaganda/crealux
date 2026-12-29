@@ -336,24 +336,38 @@ export default function App() {
     }
 
     if (route.zone === 'member') {
+      const activePlan =
+        plans.find((p) => p.vertical === 'beaute' && p.pack === 'croissance') || plans[0];
+      const activePlanLabel = activePlan
+        ? `${activePlan.vertical === 'beaute' ? 'Beauté' : activePlan.vertical === 'mode' ? 'Mode' : activePlan.vertical === 'associations' ? 'Associations' : 'Commerces'} · ${activePlan.name}`
+        : 'Beauté · Croissance';
       return (
         <MemberShell
           activeTab={route.tab}
           brandName={currentBrand.name}
+          brand={currentBrand}
+          activePlanLabel={activePlanLabel}
           viewState={viewState}
           onChangeViewState={setViewState}
           onNavigate={navigate}
+          onLaunchCampaign={() => setQuickCampaignOpen(true)}
           pendingCount={pendingMarronniersCount}
         >
           {route.tab === 'dashboard' && (
             <DashboardView
               brand={currentBrand}
               posts={marronniers}
+              campaigns={campaigns}
               planning={planning}
+              connectors={connectors}
+              activePlan={activePlan}
               messaging={messagingSettings}
               viewState={viewState}
               onRetry={() => setViewState('populated')}
               onNavigate={navigate}
+              onUpdatePost={handleUpdatePost}
+              onUpdateCampaign={handleUpdateCampaign}
+              onLaunchCampaign={() => setQuickCampaignOpen(true)}
               onToast={pushToast}
             />
           )}

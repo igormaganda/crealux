@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { AppRoute, ChannelId, TimezoneId, VerticalId } from '../../types';
 import { IMAGES, TIMEZONE_LABELS, VERTICALS } from '../../data/crealuxData';
-import { Button, ImageWithFallback, SectionKicker } from '../ui/Primitives';
+import { Button, SectionKicker } from '../ui/Primitives';
 import {
   EngagementSignalsStrip,
   SocialBrandGlyph,
@@ -108,7 +108,7 @@ const PIPELINE_STEPS = [
     num: '03',
     bg: 'bg-[var(--sage)]',
     title: 'Génération automatique des brouillons',
-    desc: 'Pour chaque date clé, Créalux prépare un post à vos couleurs, une légende et un format adapté. La mention IA ou REPLI DÉTERMINISTE reste toujours visible.',
+    desc: 'Pour chaque date clé, on prépare un post à vos couleurs, une légende et un format adapté. La mention IA ou REPLI DÉTERMINISTE reste toujours visible.',
   },
   {
     num: '04',
@@ -161,17 +161,16 @@ export function ReseauxLandingView({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
               <div className="space-y-4">
-                <SectionKicker>Réseaux sociaux · Fini la page muette</SectionKicker>
+                <SectionKicker>Réseaux sociaux · Automatisé &amp; validé</SectionKicker>
                 <h1 className="cx-hero-title">
-                  Plus jamais la panne d’idée
+                  Vos dates clés sont prêtes. On
                   <br />
-                  la veille d’une <span className="cx-hl">grande date</span>.
+                  <span className="cx-hl">s’occupe de tout.</span>
                 </h1>
                 <p className="max-w-xl text-[16px] text-[var(--muted)] leading-relaxed">
-                  Entre les commandes, la boutique et les imprévus, publier au bon moment finit
-                  toujours au dernier instant. Vos dates qui font vendre (Tabaski, Korité, 8 mars,
-                  rentrée…) sont <strong>déjà calées sur l’année</strong> : vous relisez et validez
-                  en 2 clics sur WhatsApp ou Telegram.
+                  Tabaski, Korité, 8 mars, rentrée : chaque post est préparé, calibré sur 3 réseaux
+                  et daté à votre fuseau.{' '}
+                  <strong className="text-[var(--ink)]">Ouvrez WhatsApp. Validez. Publiez.</strong>
                 </p>
               </div>
 
@@ -253,46 +252,211 @@ export function ReseauxLandingView({
             </div>
 
             <div className="lg:col-span-6 relative">
-              <div className="rounded-[24px] border border-[var(--hair)] bg-[var(--panel)] overflow-hidden p-2 sm:p-2.5 cx-float-card">
-                <div className="aspect-[4/3] w-full overflow-hidden rounded-[18px]">
-                  <ImageWithFallback
-                    src={IMAGES.atelierFlatlay}
-                    alt="Préparation éditoriale et planification des publications réseaux sociaux sur téléphone et papier"
-                    className="h-full w-full object-cover"
-                    fallbackTitle="Planning annuel Créalux"
-                  />
-                </div>
-                <div className="px-2.5 pt-3 pb-1 flex items-center justify-between gap-3">
-                  <span className="text-[13px] font-medium text-[var(--ink)]">
-                    Un calendrier clair, prêt 30 jours à l’avance
-                  </span>
-                  <span className="font-mono text-[11px] uppercase text-[var(--muted)] shrink-0">
-                    {TIMEZONE_LABELS[timezone]}
-                  </span>
-                </div>
-              </div>
-
-              {/* Floating calendar preview card (desktop & tablet) */}
-              <div className="hidden sm:flex items-center gap-3 cx-float-card p-3 pr-4 absolute -bottom-5 -left-4 lg:-left-6 max-w-[270px]">
-                <div className="h-11 w-11 rounded-[10px] bg-[var(--peach)] flex items-center justify-center shrink-0">
-                  <Calendar className="h-5 w-5 text-[var(--cta)]" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-[12px] font-semibold text-[var(--ink)] truncate">
-                    Marronniers annuels intégrés
+              {/* Live demo-style Agenda & multi-platform diffusion preview */}
+              <div className="rounded-[24px] border border-[var(--hair-strong)] bg-[var(--panel)] overflow-hidden cx-float-card">
+                {/* Mock app window header */}
+                <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-[var(--hair)] bg-[var(--surface-soft)]">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="flex items-center gap-1.5" aria-hidden="true">
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#E69E82]" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#EAC97D]" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#87B89A]" />
+                    </div>
+                    <span className="font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-[var(--ink)] truncate">
+                      Agenda démo · {vertical.label}
+                    </span>
                   </div>
-                  <div className="font-mono text-[10px] text-[var(--muted)] truncate">
-                    {marronniers.length} dates clés · {annualPosts} posts / an
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <div className="flex items-center -space-x-1">
+                      {(['facebook', 'instagram', 'tiktok', 'linkedin'] as SocialGlyphId[]).map((gid) => (
+                        <span
+                          key={gid}
+                          className="h-5 w-5 rounded-full bg-white border border-[var(--hair)] flex items-center justify-center"
+                        >
+                          <SocialBrandGlyph id={gid} className="h-3.5 w-3.5" />
+                        </span>
+                      ))}
+                    </div>
+                    <span className="hidden sm:inline font-mono text-[10px] uppercase text-[var(--muted)] ml-1">
+                      {TIMEZONE_LABELS[timezone]}
+                    </span>
                   </div>
                 </div>
-              </div>
 
-              {/* Floating validation card */}
-              <div className="hidden sm:flex items-center gap-2 cx-float-card px-3.5 py-2.5 absolute -top-4 right-4 lg:-right-3">
-                <ShieldCheck className="h-4 w-4 text-[var(--cta)] shrink-0" />
-                <span className="font-mono text-[11px] text-[var(--ink)]">
-                  Aucune publication sans accord
-                </span>
+                {/* Compact monthly planning calendar grid */}
+                <div className="p-3.5 sm:p-4 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <Calendar className="h-4 w-4 text-[var(--cta)]" />
+                      <span className="text-[13px] font-semibold text-[var(--ink)]">
+                        Mai 2027 · Diffusion multi-réseaux
+                      </span>
+                    </div>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#E2F1E8] text-[#156436] px-2 py-0.5 font-mono text-[9.5px] font-semibold uppercase">
+                      <ShieldCheck className="h-3 w-3" />
+                      Accord requis
+                    </span>
+                  </div>
+
+                  {/* Weekday header */}
+                  <div className="grid grid-cols-7 gap-1 text-center font-mono text-[9.5px] uppercase text-[var(--muted)]">
+                    {['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d, idx) => (
+                      <span key={`${d}-${idx}`}>{d}</span>
+                    ))}
+                  </div>
+
+                  {/* Days preview (3 crisp weeks illustrating spread across platforms) */}
+                  <div className="grid grid-cols-7 gap-1">
+                    {[
+                      { day: 3, dots: ['facebook', 'instagram'] as SocialGlyphId[] },
+                      { day: 4, dots: [] },
+                      { day: 5, dots: ['tiktok'] as SocialGlyphId[] },
+                      { day: 6, dots: [] },
+                      { day: 7, dots: ['instagram', 'linkedin'] as SocialGlyphId[] },
+                      { day: 8, dots: [] },
+                      { day: 9, dots: [] },
+                      { day: 10, dots: ['facebook', 'instagram', 'tiktok'] as SocialGlyphId[], featured: true, label: 'Mères' },
+                      { day: 11, dots: [] },
+                      { day: 12, dots: ['instagram'] as SocialGlyphId[] },
+                      { day: 13, dots: [] },
+                      { day: 14, dots: ['facebook', 'tiktok'] as SocialGlyphId[] },
+                      { day: 15, dots: [] },
+                      { day: 16, dots: [] },
+                      { day: 17, dots: ['linkedin'] as SocialGlyphId[] },
+                      { day: 18, dots: [] },
+                      { day: 19, dots: ['instagram', 'tiktok'] as SocialGlyphId[] },
+                      { day: 20, dots: ['facebook', 'instagram'] as SocialGlyphId[] },
+                      { day: 21, dots: [] },
+                      { day: 22, dots: [] },
+                      { day: 23, dots: [] },
+                      { day: 24, dots: ['instagram'] as SocialGlyphId[] },
+                      { day: 25, dots: [] },
+                      { day: 26, dots: ['facebook', 'tiktok'] as SocialGlyphId[] },
+                      { day: 27, dots: ['facebook', 'instagram', 'tiktok'] as SocialGlyphId[], featured: true, label: 'Tabaski' },
+                      { day: 28, dots: [] },
+                      { day: 29, dots: ['instagram', 'linkedin'] as SocialGlyphId[] },
+                      { day: 30, dots: [] },
+                    ].map((cell) => (
+                      <div
+                        key={cell.day}
+                        className={`rounded-[8px] border p-1 min-h-[42px] sm:min-h-[46px] flex flex-col justify-between ${
+                          cell.featured
+                            ? 'border-[var(--cta)]/50 bg-[var(--peach)]/55'
+                            : cell.dots.length > 0
+                            ? 'border-[var(--hair-strong)] bg-white'
+                            : 'border-[var(--hair)] bg-[var(--page)]/70'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-0.5">
+                          <span
+                            className={`font-mono text-[9.5px] leading-none ${
+                              cell.featured ? 'font-bold text-[var(--cta)]' : 'text-[var(--muted)]'
+                            }`}
+                          >
+                            {cell.day}
+                          </span>
+                          {cell.label && (
+                            <span className="hidden sm:inline font-mono text-[7.5px] font-semibold uppercase text-[var(--ink)] truncate">
+                              {cell.label}
+                            </span>
+                          )}
+                        </div>
+                        {cell.dots.length > 0 && (
+                          <div className="flex items-center -space-x-1 mt-1">
+                            {cell.dots.map((gid) => (
+                              <span
+                                key={gid}
+                                className="h-3.5 w-3.5 sm:h-4 sm:w-4 rounded-full bg-white border border-black/10 flex items-center justify-center"
+                              >
+                                <SocialBrandGlyph id={gid} className="h-2.5 w-2.5" />
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Scheduled visual posts strip from the actual campaign imagery */}
+                  <div className="pt-2 border-t border-[var(--hair)] space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.04em] text-[var(--muted)]">
+                        Prochains posts calibrés (3 formats)
+                      </span>
+                      <a
+                        href="#planning-auto"
+                        className="font-mono text-[10px] text-[var(--cta)] hover:underline"
+                      >
+                        Voir les {marronniers.length} dates ↓
+                      </a>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                      {[
+                        {
+                          img: IMAGES.campaignSerum,
+                          title: marronniers[0]?.title || 'Carrousel produit',
+                          date: marronniers[0]?.date || '08 MARS',
+                          slot: TIMEZONE_SLOTS[timezone].Instagram,
+                          badge: 'IG Carrousel',
+                          platforms: ['facebook', 'instagram', 'tiktok'] as SocialGlyphId[],
+                        },
+                        {
+                          img: IMAGES.campaignKorite,
+                          title: marronniers[1]?.title || 'Coffret fête',
+                          date: marronniers[1]?.date || '20 MARS',
+                          slot: TIMEZONE_SLOTS[timezone].Facebook,
+                          badge: 'Validé',
+                          platforms: ['facebook', 'instagram', 'tiktok'] as SocialGlyphId[],
+                        },
+                        {
+                          img: IMAGES.campaignTabaski,
+                          title: marronniers[4]?.title || 'Campagne Tabaski',
+                          date: marronniers[4]?.date || '27 MAI',
+                          slot: TIMEZONE_SLOTS[timezone].TikTok,
+                          badge: 'À valider',
+                          platforms: ['instagram', 'tiktok', 'linkedin'] as SocialGlyphId[],
+                        },
+                      ].map((item) => (
+                        <div
+                          key={item.title + item.date}
+                          className="rounded-[10px] border border-[var(--hair)] bg-[var(--page)] p-2 flex sm:flex-col items-center sm:items-stretch gap-2.5 sm:gap-2"
+                        >
+                          <div className="relative h-12 w-12 sm:h-auto sm:w-full sm:aspect-[16/10] rounded-[7px] overflow-hidden bg-[#231916] shrink-0">
+                            <img
+                              src={item.img}
+                              alt={item.title}
+                              referrerPolicy="no-referrer"
+                              className="h-full w-full object-cover"
+                            />
+                            <span className="hidden sm:inline-flex items-center rounded-full bg-[#241712]/80 px-1.5 py-0.5 font-mono text-[8px] font-semibold uppercase text-[#FFE4D2] absolute top-1.5 left-1.5">
+                              {item.badge}
+                            </span>
+                          </div>
+                          <div className="min-w-0 flex-1 space-y-1">
+                            <div className="text-[11.5px] font-semibold text-[var(--ink)] truncate">
+                              {item.title}
+                            </div>
+                            <div className="flex items-center justify-between gap-1">
+                              <div className="flex items-center -space-x-1">
+                                {item.platforms.map((gid) => (
+                                  <span
+                                    key={gid}
+                                    className="h-3.5 w-3.5 rounded-full bg-white border border-black/10 flex items-center justify-center"
+                                  >
+                                    <SocialBrandGlyph id={gid} className="h-2.5 w-2.5" />
+                                  </span>
+                                ))}
+                              </div>
+                              <span className="font-mono text-[9px] text-[var(--muted)] truncate">
+                                {item.date} · {item.slot.split(' ')[0]}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -311,7 +475,7 @@ export function ReseauxLandingView({
                 <SocialBrandGlyph id="tiktok" className="h-4 w-4" />
               </div>
             </div>
-            <div className="text-[15px] font-semibold">Créalux prépare les 3 formats</div>
+            <div className="text-[15px] font-semibold">On prépare les 3 formats</div>
             <p className="text-[12.5px] text-[#FBF5EE]/70">Facebook 1:1, Instagram 4:5 (carrousel promo) et TikTok 9:16 prêts en une fois.</p>
           </div>
           <div className="rounded-[16px] border border-white/12 bg-white/[0.05] p-4 space-y-1.5">
@@ -345,13 +509,12 @@ export function ReseauxLandingView({
         <div className="cx-container py-[50px] sm:py-[50px] space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl">
-              <SectionKicker>Ne ratez plus une seule vente</SectionKicker>
+              <SectionKicker>Calendrier sourcé</SectionKicker>
               <h2 className="cx-h2 mt-2">
-                Les 10 dates que vos clientes attendent — déjà prêtes pour votre métier.
+                10 temps forts. Déjà écrits, calibrés et datés.
               </h2>
               <p className="mt-2 text-[15px] text-[var(--muted)] leading-relaxed">
-                Fini d’annoncer vos offres la veille au soir : chaque date arrive à votre fuseau
-                local, avec sa source vérifiée et votre validation avant envoi.
+                Chaque date arrive à votre fuseau local. Source affichée. Rien ne part sans votre accord.
               </p>
             </div>
 
@@ -477,9 +640,9 @@ export function ReseauxLandingView({
       <section className="border-b border-[var(--hair)] bg-[var(--page)]">
         <div className="cx-container py-[50px] sm:py-[50px] space-y-10">
           <div className="max-w-2xl">
-            <SectionKicker>Zéro prise de tête</SectionKicker>
+            <SectionKicker>Comment ça marche</SectionKicker>
             <h2 className="cx-h2 mt-2">
-              De la page oubliée à une présence régulière qui rassure vos clients.
+              Choisissez votre secteur. On s’occupe du planning.
             </h2>
           </div>
 
@@ -511,9 +674,9 @@ export function ReseauxLandingView({
         <div className="cx-container py-[50px] sm:py-[50px] space-y-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <SectionKicker>Moins d’effort, plus de cohérence</SectionKicker>
+              <SectionKicker>Multi-plateformes par défaut</SectionKicker>
               <h2 className="cx-h2 mt-2">
-                Arrêtez de réécrire le même post pour quatre réseaux différents.
+                Un brief. Quatre réseaux prêts.
               </h2>
             </div>
             <span className="font-mono text-[12px] text-[var(--muted)]">
@@ -564,13 +727,12 @@ export function ReseauxLandingView({
           <SocialChannelPillGrid variant="light" />
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pt-6 border-t border-black/10">
             <div className="max-w-2xl space-y-3">
-              <SectionKicker>Prêt à ne plus jamais manquer une date clé ?</SectionKicker>
+              <SectionKicker>Prêt en 5 minutes</SectionKicker>
               <h2 className="cx-h2">
-                Créez votre kit de marque ou lancez directement votre première campagne programmée.
+                Posez votre charte. On s’occupe de tout.
               </h2>
               <p className="text-[15px] text-[var(--muted)]">
-                Votre identité s’applique aussi automatiquement sur vos tote bags, t-shirts,
-                casquettes et kakémono prêts pour l’imprimeur.
+                Posts, carrousels promo Instagram, TikTok 9:16 et supports imprimeur inclus.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">

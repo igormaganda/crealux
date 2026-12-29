@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   LayoutGrid,
   Palette,
@@ -10,8 +10,10 @@ import {
   Shield,
   ArrowLeft,
   MessageCircle,
+  Plus,
+  SlidersHorizontal,
 } from 'lucide-react';
-import { AppRoute, ViewDataState } from '../../types';
+import { AppRoute, BrandVersion, ViewDataState } from '../../types';
 
 export type MemberTab =
   | 'dashboard'
@@ -27,9 +29,12 @@ export type MemberTab =
 interface MemberShellProps {
   activeTab: MemberTab;
   brandName: string;
+  brand?: BrandVersion;
+  activePlanLabel?: string;
   viewState: ViewDataState;
   onChangeViewState: (s: ViewDataState) => void;
   onNavigate: (route: AppRoute) => void;
+  onLaunchCampaign?: () => void;
   pendingCount: number;
   children: React.ReactNode;
 }
@@ -63,13 +68,27 @@ const MOBILE_TABS: {
 export function MemberShell({
   activeTab,
   brandName,
+  brand,
+  activePlanLabel = 'Beauté · Croissance',
   viewState,
   onChangeViewState,
   onNavigate,
+  onLaunchCampaign,
   pendingCount,
   children,
 }: MemberShellProps) {
+  const [showMobileStatePicker, setShowMobileStatePicker] = useState(false);
   const currentTitle = SIDEBAR_ITEMS.find((i) => i.id === activeTab)?.label ?? 'Espace membre';
+  const monogram =
+    brand?.monogramText ||
+    brandName
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0])
+      .join('')
+      .toUpperCase() ||
+    'CX';
 
   return (
     <div className="min-h-screen bg-[var(--page)] text-[var(--ink)] flex flex-col lg:flex-row">
@@ -92,9 +111,27 @@ export function MemberShell({
           </span>
         </div>
 
-        <div className="px-5 py-4 border-b border-white/10 bg-black/15">
-          <div className="text-[14px] font-semibold text-[#FBF5EE] truncate">{brandName}</div>
-          <div className="font-mono text-[11px] text-[#FFE4D2]/80 mt-0.5">Beauté · Croissance</div>
+        <div className="px-5 py-4 border-b border-white/10 bg-black/15 flex items-center gap-3">
+          {brand?.logoDataUrl ? (
+            <img
+              src={brand.logoDataUrl}
+              alt={brandName}
+              className="h-9 w-9 rounded-[10px] object-cover border border-white/20 bg-white shrink-0"
+            />
+          ) : (
+            <div
+              className="h-9 w-9 rounded-[10px] flex items-center justify-center font-mono text-[12px] font-bold text-[#FBF5EE] border border-white/20 shrink-0"
+              style={{ backgroundColor: brand?.secondaryColor || '#C2622D' }}
+            >
+              {monogram}
+            </div>
+          )}
+          <div className="min-w-0">
+            <div className="text-[14px] font-semibold text-[#FBF5EE] truncate">{brandName}</div>
+            <div className="font-mono text-[10.5px] text-[#FFE4D2]/80 mt-0.5 truncate">
+              {activePlanLabel}
+            </div>
+          </div>
         </div>
 
         <nav className="flex-1 p-3 space-y-1 overflow-y-auto" aria-label="Navigation espace membre">
@@ -174,17 +211,28 @@ export function MemberShell({
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
+            {onLaunchCampaign && (
+              <button
+                type="button"
+                onClick={onLaunchCampaign}
+                aria-label="Nouvelle campagne"
+                className="inline-flex h-[34px] px-2.5 sm:px-3 items-center gap-1.5 rounded-[8px] bg-[var(--cta)] text-white text-[12px] font-semibold hover:opacity-90 cursor-pointer whitespace-nowrap"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Campagne</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={() => onNavigate({ zone: 'front', page: 'home' })}
-              className="hidden sm:inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer px-2.5 h-[36px]"
+              className="hidden sm:inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer px-2 h-[34px]"
             >
               Vitrine
             </button>
             <button
               type="button"
               onClick={() => onNavigate({ zone: 'member', tab: 'kit' })}
-              className="h-[34px] px-3.5 rounded-[8px] border border-[var(--hair-strong)] bg-[var(--surface-soft)] text-[12px] font-mono font-medium text-[var(--ink)] hover:bg-[var(--hover)] cursor-pointer whitespace-nowrap"
+              className="hidden md:inline-flex items-center h-[34px] px-3 rounded-[8px] border border-[var(--hair-strong)] bg-[var(--surface-soft)] text-[12px] font-mono font-medium text-[var(--ink)] hover:bg-[var(--hover)] cursor-pointer whitespace-nowrap"
             >
               {brandName}
             </button>
@@ -254,8 +302,9 @@ export function MemberShell({
             </span>
           </div>
 
+          {/* Desktop always-visible demo state switcher */}
           <div
-            className="inline-flex items-center rounded-[8px] border border-[var(--hair-strong)] bg-[var(--panel)] p-0.5 shrink-0"
+            className="hidden sm:inline-flex items-center rounded-[8px] border border-[var(--hair-strong)] bg-[var(--panel)] p-0.5 shrink-0"
             aria-label="Aperçu des variantes d’état"
           >
             {(['populated', 'empty', 'error'] as ViewDataState[]).map((s) => (
@@ -273,7 +322,39 @@ export function MemberShell({
               </button>
             ))}
           </div>
+
+          {/* Mobile compact toggle for demo states to free above-the-fold space */}
+          <button
+            type="button"
+            onClick={() => setShowMobileStatePicker((v) => !v)}
+            className="sm:hidden inline-flex items-center gap-1 h-[30px] px-2.5 rounded-[8px] border border-[var(--hair-strong)] bg-[var(--panel)] font-mono text-[10px] uppercase text-[var(--muted)] shrink-0 cursor-pointer"
+          >
+            <SlidersHorizontal className="h-3 w-3" />
+            État
+          </button>
         </div>
+
+        {showMobileStatePicker && (
+          <div className="sm:hidden px-4 py-2 border-b border-[var(--hair)] bg-[var(--panel)] flex items-center justify-end gap-1.5">
+            {(['populated', 'empty', 'error'] as ViewDataState[]).map((s) => (
+              <button
+                key={s}
+                type="button"
+                onClick={() => {
+                  onChangeViewState(s);
+                  setShowMobileStatePicker(false);
+                }}
+                className={`h-[28px] px-3 rounded-[6px] font-mono text-[10.5px] uppercase cursor-pointer ${
+                  viewState === s
+                    ? 'bg-[var(--ink)] text-[var(--page)]'
+                    : 'border border-[var(--hair-strong)] text-[var(--muted)]'
+                }`}
+              >
+                {s === 'populated' ? 'Peuplé' : s === 'empty' ? 'Vide' : 'Erreur'}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Viewport content */}
         <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 pb-[88px] lg:pb-10 max-w-[1200px] w-full mx-auto">

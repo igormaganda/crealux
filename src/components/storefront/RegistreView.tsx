@@ -33,13 +33,13 @@ export function RegistreView({ plans, onNavigate, onLaunchCampaign }: RegistreVi
         <div className="cx-container py-[50px] sm:py-[50px]">
           <SectionKicker>Tarifs par pack · Zéro devis flou</SectionKicker>
           <h1 className="cx-hero-title mt-3">
-            Fini les devis qui doublent.
+            Un pack clair. On
             <br />
-            Choisissez votre pack en <span className="cx-hl">un coup d’œil</span>.
+            <span className="cx-hl">s’occupe de tout.</span>
           </h1>
           <p className="mt-4 max-w-2xl text-[15px] text-[var(--muted)] leading-relaxed">
-            Trois packs clairs adaptés à votre secteur, affichés en € et en FCFA. Validation humaine
-            et formats réseaux sociaux inclus — prix affiché = prix payé.
+            Choisissez votre pack en € ou FCFA. Posts, carrousels promo, validation WhatsApp et
+            planning annuel inclus. Prix affiché = prix payé.
           </p>
 
           <div className="mt-5">

@@ -104,9 +104,19 @@ export function VerticalLandingView({
                   <span>{vertical.monoLabel}</span>
                 </div>
                 <h1 className="cx-hero-title mt-4">
-                  {vertical.heroLine1}
-                  <br />
-                  <span className="cx-hl">{vertical.heroLine2}</span>
+                  {vertical.heroLine2.startsWith('On ') ? (
+                    <>
+                      {vertical.heroLine1} On
+                      <br />
+                      <span className="cx-hl">{vertical.heroLine2.slice(3)}</span>
+                    </>
+                  ) : (
+                    <>
+                      {vertical.heroLine1}
+                      <br />
+                      <span className="cx-hl">{vertical.heroLine2}</span>
+                    </>
+                  )}
                 </h1>
                 <p className="mt-5 max-w-xl text-[16px] text-[var(--muted)] leading-relaxed">
                   {vertical.heroSub}
@@ -198,7 +208,7 @@ export function VerticalLandingView({
         <div className="cx-container flex flex-col lg:flex-row lg:items-center justify-between gap-6 text-[#FBF5EE]">
           <div className="space-y-3 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#FFBE94]">
-              <span>Créalux s’occupe de tout · {vertical.monoLabel}</span>
+              <span>On s’occupe de tout · {vertical.monoLabel}</span>
               <span className="inline-flex items-center -space-x-1 ml-1">
                 {(['facebook', 'instagram', 'tiktok', 'whatsapp', 'telegram'] as SocialGlyphId[]).map((gid) => (
                   <span key={gid} className="h-5 w-5 rounded-full bg-white/10 border border-white/15 flex items-center justify-center">
@@ -247,8 +257,8 @@ export function VerticalLandingView({
         <div className="cx-container py-[50px] sm:py-[50px]">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <SectionKicker>Fini la page blanche</SectionKicker>
-              <h2 className="cx-h2 mt-2">Ce qui est déjà prêt à valider pour vous.</h2>
+              <SectionKicker>Déjà prêt à valider</SectionKicker>
+              <h2 className="cx-h2 mt-2">Vos prochains posts. Déjà à vos couleurs.</h2>
             </div>
             <span className="font-mono text-[12px] text-[var(--muted)]">
               Charte du client appliquée · Jamais celle de Créalux
@@ -318,7 +328,7 @@ export function VerticalLandingView({
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <SectionKicker>Marronniers {vertical.label}</SectionKicker>
-              <h2 className="cx-h2 mt-2">Les 10 temps forts que vous ne raterez plus.</h2>
+              <h2 className="cx-h2 mt-2">10 dates clés. On les anticipe pour vous.</h2>
             </div>
             <span className="font-mono text-[12px] text-[var(--muted)]">
               Aucune date inventée · Source affichée
@@ -360,7 +370,7 @@ export function VerticalLandingView({
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <SectionKicker>Tarifs {vertical.monoLabel}</SectionKicker>
-              <h2 className="cx-h2 mt-2">Tout ce dont votre marque a besoin, compté.</h2>
+              <h2 className="cx-h2 mt-2">Un prix fixe. On s’occupe du reste.</h2>
             </div>
             <button
               type="button"
@@ -450,8 +460,8 @@ export function VerticalLandingView({
       {/* 5. Démonstrateur à onglets du flux sectoriel */}
       <section className="border-b border-[var(--hair)]">
         <div className="cx-container py-[50px] sm:py-[50px]">
-          <SectionKicker>Flux éditorial</SectionKicker>
-          <h2 className="cx-h2 mt-2 mb-6">De l’idée au post validé en un écran.</h2>
+          <SectionKicker>Simple &amp; traçable</SectionKicker>
+          <h2 className="cx-h2 mt-2 mb-6">Ouvrez. Validez. Publiez.</h2>
 
           <div className="inline-flex flex-wrap gap-1 rounded-[8px] border border-[var(--hair-strong)] bg-[var(--panel)] p-1 mb-6">
             {vertical.workflowTabs.map((tab) => (
