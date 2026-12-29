@@ -18,6 +18,7 @@ import {
   ViewDataState,
 } from './types';
 import { DEFAULT_MESSAGING_SETTINGS } from './utils/messagingAndExports';
+import { normalizeCampaign } from './utils/campaignFormats';
 import {
   INITIAL_AUDIT,
   INITIAL_BRAND_ASSETS,
@@ -80,12 +81,25 @@ export default function App() {
   const [marronniers, setMarronniers] = useState<MarronnierPost[]>(() =>
     loadStored('marronniers', INITIAL_MARRONNIERS)
   );
-  const [campaigns, setCampaigns] = useState<CampaignItem[]>(() =>
-    loadStored('campaigns', INITIAL_CAMPAIGNS)
-  );
-  const [planning, setPlanning] = useState<PlanningEvent[]>(() =>
-    loadStored('planning', INITIAL_PLANNING)
-  );
+  const [campaigns, setCampaigns] = useState<CampaignItem[]>(() => {
+    const stored = loadStored<CampaignItem[]>('campaigns', INITIAL_CAMPAIGNS);
+    const mergedIds = new Set(stored.map((c) => c.id));
+    const withDefaults = [
+      ...stored,
+      ...INITIAL_CAMPAIGNS.filter((c) => !mergedIds.has(c.id)),
+    ];
+    return withDefaults.map((c) => normalizeCampaign(c));
+  });
+  const [planning, setPlanning] = useState<PlanningEvent[]>(() => {
+    const stored = loadStored<PlanningEvent[]>('planning', INITIAL_PLANNING);
+    const storedMonths = new Set(stored.map((e) => e.dateIso.slice(0, 7)));
+    // Guarantee multi-month 2027 events exist when upgrading from an older single-month cache
+    if (storedMonths.size <= 1) {
+      const existingIds = new Set(stored.map((e) => e.id));
+      return [...stored, ...INITIAL_PLANNING.filter((e) => !existingIds.has(e.id))];
+    }
+    return stored;
+  });
   const [connectors, setConnectors] = useState<SocialConnector[]>(() =>
     loadStored('connectors', INITIAL_CONNECTORS)
   );
@@ -359,10 +373,18 @@ export default function App() {
           {route.tab === 'campagnes' && (
             <CampagnesView
               campaigns={campaigns}
+              connectors={connectors}
               brandName={currentBrand.name}
               viewState={viewState}
               onRetry={() => setViewState('populated')}
-              onAddCampaign={(item) => setCampaigns((prev) => [item, ...prev])}
+              onAddCampaign={(item) => {
+                setCampaigns((prev) => [item, ...prev]);
+                appendAudit(
+                  'CAMPAGNE_CREEE',
+                  item.id,
+                  `Campagne créée sur ${(item.channels || [item.channel]).join(', ')}${item.isPromo ? ' (Carrousel IG)' : ''}.`
+                );
+              }}
               onUpdateCampaign={handleUpdateCampaign}
               onToast={pushToast}
             />
@@ -458,9 +480,29 @@ export default function App() {
           <AdminView
             plans={plans}
             audit={audit}
+            campaigns={campaigns}
+            connectors={connectors}
             viewState={viewState}
             onRetry={() => setViewState('populated')}
             onUpdatePlan={handleUpdatePlan}
+            onAddCampaign={(item) => {
+              setCampaigns((prev) => [item, ...prev]);
+              appendAudit(
+                'CAMPAGNE_BACKOFFICE',
+                item.id,
+                `Campagne créée (${(item.channels || [item.channel]).join(', ')}${item.isPromo ? ' · Carrousel IG' : ''}).`
+              );
+            }}
+            onUpdateCampaign={handleUpdateCampaign}
+            onUpdateConnector={handleUpdateConnector}
+            onPushToPlanning={(ev) => {
+              setPlanning((prev) => [...prev, ev]);
+              appendAudit(
+                'PLANNING_DEPUIS_CAMPAGNE',
+                ev.title,
+                `Ajouté au planning ${ev.dateIso} (${(ev.channels || [ev.channel]).join(', ')}).`
+              );
+            }}
             onToast={pushToast}
           />
         )}

@@ -265,6 +265,29 @@
   to { transform: translateX(-50%); }
 }
 
+/* Glossy squircle app tiles inspired by reference mosaic */
+.cx-squircle {
+  border-radius: 22px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    0 12px 26px -14px rgba(15, 8, 12, 0.45);
+  transition: transform 280ms var(--ease-cx), box-shadow 280ms var(--ease-cx);
+}
+.cx-squircle:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 18px 34px -16px rgba(15, 8, 12, 0.6);
+}
+
+/* Social channel pill badge inspired by reference dark pill row */
+.cx-channel-pill {
+  transition: transform 220ms var(--ease-cx), border-color 180ms var(--ease-cx), background-color 180ms var(--ease-cx);
+}
+.cx-channel-pill:hover {
+  transform: translateY(-2px);
+}
+
 @keyframes cx-pulse {
   0%, 100% { opacity: 0.45; }
   50% { opacity: 0.9; }

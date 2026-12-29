@@ -123,16 +123,17 @@ export function formatPlanningDigestMessage(
 ): string {
   const active = events
     .filter((e) => e.state !== 'ecartee')
-    .sort((a, b) => a.day - b.day)
-    .slice(0, 8);
+    .sort((a, b) => a.dateIso.localeCompare(b.dateIso))
+    .slice(0, 10);
 
-  const lines = active.map(
-    (e) =>
-      `• ${e.dateIso} ${e.time} (${e.channel}) — ${e.title} [${e.state}] · Source : ${e.source}`
-  );
+  const lines = active.map((e) => {
+    const chList = e.channels && e.channels.length ? e.channels.join(', ') : e.channel;
+    const promo = e.isPromo ? ' [PROMO · CARROUSEL IG]' : '';
+    return `• ${e.dateIso} ${e.time} (${chList})${promo} — ${e.title} [${e.state}] · Source : ${e.source}`;
+  });
 
   return [
-    `[CRÉALUX · PLANNING MARS 2027]`,
+    `[CRÉALUX · PLANNING ÉDITORIAL 2027]`,
     `Marque : ${brand.name} · ${brand.city}`,
     `Fuseau : ${TIMEZONE_LABELS[brand.timezone]}`,
     ``,

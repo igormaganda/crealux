@@ -3,7 +3,11 @@ import { Search, Edit3 } from 'lucide-react';
 import {
   AdminClientOrg,
   AuditEntry,
+  CampaignItem,
+  ChannelId,
   PlanItem,
+  PlanningEvent,
+  SocialConnector,
   VerticalId,
   ViewDataState,
 } from '../../types';
@@ -21,27 +25,40 @@ import {
   PricePair,
   SectionKicker,
 } from '../ui/Primitives';
+import { BackofficeCampaignsPanel } from './BackofficeCampaignsPanel';
 
 interface AdminViewProps {
   plans: PlanItem[];
   audit: AuditEntry[];
+  campaigns: CampaignItem[];
+  connectors: SocialConnector[];
   viewState: ViewDataState;
   onRetry: () => void;
   onUpdatePlan: (id: string, eur: number, fcfa: number, quota: number) => void;
-  onToast: (msg: string) => void;
+  onAddCampaign: (item: CampaignItem) => void;
+  onUpdateCampaign: (id: string, patch: Partial<CampaignItem>) => void;
+  onUpdateConnector: (channel: ChannelId, patch: Partial<SocialConnector>) => void;
+  onPushToPlanning: (ev: PlanningEvent) => void;
+  onToast: (msg: string, tone?: 'neutral' | 'live' | 'danger') => void;
 }
 
-type AdminTab = 'clients' | 'plans' | 'presets' | 'calendrier' | 'rbac';
+type AdminTab = 'clients' | 'campagnes' | 'plans' | 'presets' | 'calendrier' | 'rbac';
 
 export function AdminView({
   plans,
   audit,
+  campaigns,
+  connectors,
   viewState,
   onRetry,
   onUpdatePlan,
+  onAddCampaign,
+  onUpdateCampaign,
+  onUpdateConnector,
+  onPushToPlanning,
   onToast,
 }: AdminViewProps) {
-  const [tab, setTab] = useState<AdminTab>('clients');
+  const [tab, setTab] = useState<AdminTab>('campagnes');
   const [search, setSearch] = useState('');
   const [verticalFilter, setVerticalFilter] = useState<'all' | VerticalId>('all');
   const [selectedOrg, setSelectedOrg] = useState<AdminClientOrg | null>(null);
@@ -119,6 +136,7 @@ export function AdminView({
       <div className="flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-[var(--hair)] pb-3">
         {(
           [
+            ['campagnes', `Campagnes (${campaigns.length})`],
             ['clients', 'Clients'],
             ['plans', '12 Plans (versionnés)'],
             ['presets', 'Presets'],
@@ -140,6 +158,18 @@ export function AdminView({
           </button>
         ))}
       </div>
+
+      {tab === 'campagnes' && (
+        <BackofficeCampaignsPanel
+          campaigns={campaigns}
+          connectors={connectors}
+          onAddCampaign={onAddCampaign}
+          onUpdateCampaign={onUpdateCampaign}
+          onUpdateConnector={onUpdateConnector}
+          onPushToPlanning={onPushToPlanning}
+          onToast={onToast}
+        />
+      )}
 
       {tab === 'clients' && (
         <div className="space-y-4">

@@ -137,28 +137,49 @@ export interface MarronnierPost {
   validatedAt?: string;
 }
 
+export interface CampaignDeliverable {
+  channel: ChannelId;
+  format: string;
+  dimensions: string;
+  isCarousel?: boolean;
+  slides?: string[];
+  autoPublishStatus: 'pret_auto' | 'en_attente_api' | 'export_manuel' | 'publie_auto';
+  statusNote: string;
+}
+
 export interface CampaignItem {
   id: string;
   name: string;
   objective: string;
   brief: string;
   tone: string;
-  channel: ChannelId;
+  channel: ChannelId; // Primary channel (backward compatibility)
+  channels?: ChannelId[]; // Default: ['Facebook', 'Instagram', 'TikTok']
+  isPromo?: boolean; // Automatically adds Instagram Carousel 4:5 (5 slides)
+  deliverables?: CampaignDeliverable[];
+  autoPublish?: boolean; // Auto-publish on connected company social pages after human validation
+  autoPublishedChannels?: ChannelId[];
+  orgName?: string;
+  targetMonth?: string; // YYYY-MM (e.g., '2027-03')
   status: PostStatus;
   engine: 'IA' | 'REPLI DÉTERMINISTE';
   generatedCopy: string;
   scheduledAt?: string;
   timezone?: TimezoneId;
   rendersCount: number;
+  imageUrl?: string;
   createdAt: string;
 }
 
 export interface PlanningEvent {
   id: string;
-  day: number; // Day of month (current month view: Mars 2027)
-  dateIso: string;
+  day: number; // Day of month
+  dateIso: string; // YYYY-MM-DD
   title: string;
-  channel: ChannelId;
+  channel: ChannelId; // Primary channel (backward compatibility)
+  channels?: ChannelId[]; // Multi-platform display in Planning
+  isPromo?: boolean; // Marks promo dates (IG Carousel badge)
+  autoPublish?: boolean;
   time: string;
   timezone: TimezoneId;
   source: string;
