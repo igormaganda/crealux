@@ -101,12 +101,14 @@ export function PricePair({
   stacked = false,
   size = 'md',
   suffix = '/mois',
+  inverted = false,
 }: {
   eur: number;
   fcfa: number;
   stacked?: boolean;
   size?: 'sm' | 'md' | 'lg';
   suffix?: string;
+  inverted?: boolean;
 }) {
   const sizeClass =
     size === 'lg'
@@ -115,13 +117,16 @@ export function PricePair({
       ? 'text-[13px]'
       : 'text-[16px] font-medium';
 
+  const primaryTone = inverted ? 'text-[#FBF5EE]' : 'text-[var(--ink)]';
+  const mutedTone = inverted ? 'text-[#FBF5EE]/72' : 'text-[var(--muted)]';
+
   if (stacked) {
     return (
       <div className="cx-mono-data">
-        <div className={`${sizeClass} text-[var(--ink)]`}>
-          {eur} €<span className="text-[12px] font-normal text-[var(--muted)]">{suffix}</span>
+        <div className={`${sizeClass} ${primaryTone}`}>
+          {eur} €<span className={`text-[12px] font-normal ${mutedTone}`}>{suffix}</span>
         </div>
-        <div className="text-[13px] text-[var(--muted)] mt-0.5">
+        <div className={`text-[13px] ${mutedTone} mt-0.5`}>
           {formatFcfa(fcfa)}
           {suffix ? ` ${suffix}` : ''}
         </div>
@@ -131,9 +136,9 @@ export function PricePair({
 
   return (
     <span className={`cx-mono-data inline-flex flex-wrap items-baseline gap-x-2 ${sizeClass}`}>
-      <span className="text-[var(--ink)]">{eur} €</span>
-      <span className="text-[var(--muted)] text-[0.88em]">· {formatFcfa(fcfa)}</span>
-      {suffix && <span className="text-[12px] font-normal text-[var(--muted)]">{suffix}</span>}
+      <span className={primaryTone}>{eur} €</span>
+      <span className={`${mutedTone} text-[0.88em]`}>· {formatFcfa(fcfa)}</span>
+      {suffix && <span className={`text-[12px] font-normal ${mutedTone}`}>{suffix}</span>}
     </span>
   );
 }

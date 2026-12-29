@@ -1,9 +1,30 @@
 import { useState } from 'react';
-import { ArrowRight, Check, ChevronDown } from 'lucide-react';
-import { AppRoute, PlanItem, VerticalId } from '../../types';
+import {
+  ArrowRight,
+  CalendarPlus,
+  Check,
+  ChevronDown,
+  Heart,
+  MousePointerClick,
+  Share2,
+} from 'lucide-react';
+import { AppRoute, ChannelId, PlanItem, VerticalId } from '../../types';
 import { IMAGES, VERTICALS } from '../../data/crealuxData';
 import { Button, ImageWithFallback, PricePair, SectionKicker } from '../ui/Primitives';
 import { BrandingSupportsSection } from './BrandingSupportsSection';
+import {
+  EngagementSignalsStrip,
+  SocialBrandGlyph,
+  SocialChannelPillGrid,
+  SocialGlyphId,
+} from './SocialEcosystemSection';
+
+const VERTICAL_CHANNEL_GLYPH: Record<ChannelId, SocialGlyphId> = {
+  Facebook: 'facebook',
+  Instagram: 'instagram',
+  TikTok: 'tiktok',
+  LinkedIn: 'linkedin',
+};
 
 const SECTOR_SUPPORT_PRESETS: Record<VerticalId, { name: string; city: string; color: string; heading: string }> = {
   beaute: {
@@ -36,6 +57,7 @@ interface VerticalLandingViewProps {
   verticalId: VerticalId;
   plans: PlanItem[];
   onNavigate: (route: AppRoute) => void;
+  onLaunchCampaign?: () => void;
 }
 
 const SECTOR_BG: Record<VerticalId, string> = {
@@ -45,7 +67,12 @@ const SECTOR_BG: Record<VerticalId, string> = {
   commerces: 'var(--sun)',
 };
 
-export function VerticalLandingView({ verticalId, plans, onNavigate }: VerticalLandingViewProps) {
+export function VerticalLandingView({
+  verticalId,
+  plans,
+  onNavigate,
+  onLaunchCampaign,
+}: VerticalLandingViewProps) {
   const vertical = VERTICALS[verticalId];
   const verticalPlans = plans.filter((p) => p.vertical === verticalId);
   const [activeTabId, setActiveTabId] = useState(vertical.workflowTabs[0].id);
@@ -166,10 +193,49 @@ export function VerticalLandingView({ verticalId, plans, onNavigate }: VerticalL
         </div>
       </section>
 
+      {/* 1b. Dark-plum Insyder WhatsApp & Campaign Launch banner */}
+      <section className="py-8 sm:py-[40px] border-b border-[var(--hair)]" style={{ background: 'linear-gradient(160deg, #2D1728 0%, #241712 100%)' }}>
+        <div className="cx-container flex flex-col lg:flex-row lg:items-center justify-between gap-6 text-[#FBF5EE]">
+          <div className="space-y-3 max-w-2xl">
+            <div className="flex flex-wrap items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#FFBE94]">
+              <span>Créalux s’occupe de tout · {vertical.monoLabel}</span>
+              <span className="inline-flex items-center -space-x-1 ml-1">
+                {(['facebook', 'instagram', 'tiktok', 'whatsapp', 'telegram'] as SocialGlyphId[]).map((gid) => (
+                  <span key={gid} className="h-5 w-5 rounded-full bg-white/10 border border-white/15 flex items-center justify-center">
+                    <SocialBrandGlyph id={gid} className="h-3.5 w-3.5" />
+                  </span>
+                ))}
+              </span>
+            </div>
+            <h2 className="cx-h3 text-[#FBF5EE]">
+              Vos posts, carrousels promo et rappels {vertical.label.toLowerCase()} validés sur WhatsApp ou Telegram.
+            </h2>
+            <EngagementSignalsStrip variant="dark" />
+          </div>
+          <div className="flex flex-wrap gap-2.5 shrink-0">
+            {onLaunchCampaign && (
+              <Button variant="primary" size="md" onClick={onLaunchCampaign}>
+                <CalendarPlus className="h-4 w-4" />
+                Lancer une campagne
+              </Button>
+            )}
+            <button
+              type="button"
+              onClick={() => onNavigate({ zone: 'member', tab: 'messagerie' })}
+              className="inline-flex h-[44px] items-center gap-2 rounded-full border border-white/25 px-4 text-[13px] font-medium text-[#FBF5EE] hover:bg-white/10 cursor-pointer whitespace-nowrap"
+            >
+              <SocialBrandGlyph id="whatsapp" className="h-4 w-4" />
+              Valider sur WhatsApp
+            </button>
+          </div>
+        </div>
+      </section>
+
       {/* Supports créatifs & branding en situation pour ce secteur */}
       <BrandingSupportsSection
         key={verticalId}
         onNavigate={onNavigate}
+        onLaunchCampaign={onLaunchCampaign}
         sectorImage={vertical.image}
         initialPreset={SECTOR_SUPPORT_PRESETS[verticalId]}
         kicker={`Supports créatifs · ${vertical.monoLabel}`}
@@ -223,11 +289,22 @@ export function VerticalLandingView({ verticalId, plans, onNavigate }: VerticalL
                     </div>
                   </div>
                 )}
-                <div className="p-4 space-y-1.5">
-                  <div className="font-mono text-[11px] uppercase text-[var(--muted)]">
-                    {item.label} · {item.channel} · {item.engine}
+                <div className="p-4 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase text-[var(--muted)]">
+                      <SocialBrandGlyph id={VERTICAL_CHANNEL_GLYPH[item.channel]} className="h-4 w-4 shrink-0" />
+                      {item.label} · {item.channel}
+                    </span>
+                    <span className="font-mono text-[10px] uppercase text-[var(--live-text)]">
+                      {item.engine}
+                    </span>
                   </div>
                   <div className="text-[14px] text-[var(--ink)] font-medium">{item.title}</div>
+                  <div className="flex items-center gap-3 pt-1 text-[11px] text-[var(--muted)]">
+                    <span className="inline-flex items-center gap-1"><Heart className="h-3 w-3 text-[#C81E4E]" /> Likes</span>
+                    <span className="inline-flex items-center gap-1"><Share2 className="h-3 w-3 text-[#1B7A43]" /> Partages</span>
+                    <span className="inline-flex items-center gap-1"><MousePointerClick className="h-3 w-3 text-[#1D6DA8]" /> Clics</span>
+                  </div>
                 </div>
               </div>
             ))}
@@ -266,7 +343,10 @@ export function VerticalLandingView({ verticalId, plans, onNavigate }: VerticalL
                   <div className="cx-mono-data text-[13px] font-medium text-[var(--ink)]">
                     {m.date}
                   </div>
-                  <div className="font-mono text-[11px] text-[var(--muted)]">{m.channel}</div>
+                  <div className="inline-flex items-center justify-end gap-1.5 font-mono text-[11px] text-[var(--muted)] mt-0.5">
+                    <SocialBrandGlyph id={VERTICAL_CHANNEL_GLYPH[m.channel]} className="h-3.5 w-3.5 shrink-0" />
+                    <span>{m.channel}</span>
+                  </div>
                 </div>
               </div>
             ))}
@@ -425,6 +505,16 @@ export function VerticalLandingView({ verticalId, plans, onNavigate }: VerticalL
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 5b. Compact social channels strip */}
+      <section className="border-b border-[var(--hair)] bg-[var(--surface-soft)]">
+        <div className="cx-container py-[36px] space-y-4">
+          <div className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--muted)]">
+            Formats prévus pour {vertical.label.toLowerCase()} (Facebook, Instagram &amp; TikTok par défaut)
+          </div>
+          <SocialChannelPillGrid variant="light" compact />
         </div>
       </section>
 

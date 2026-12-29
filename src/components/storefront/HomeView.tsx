@@ -1,12 +1,30 @@
 import { useState } from 'react';
-import { Calendar, Check, ChevronDown, Layers, Palette, ShieldCheck } from 'lucide-react';
+import {
+  Calendar,
+  CalendarPlus,
+  Check,
+  ChevronDown,
+  Heart,
+  Layers,
+  MessageCircle,
+  MousePointerClick,
+  Palette,
+  Share2,
+  ShieldCheck,
+} from 'lucide-react';
 import { AppRoute, PlanItem, VerticalId } from '../../types';
 import { INITIAL_PLANS, IMAGES, VERTICALS } from '../../data/crealuxData';
 import { Button, ImageWithFallback, PricePair } from '../ui/Primitives';
+import {
+  SocialBrandGlyph,
+  SocialEcosystemSection,
+  SocialGlyphId,
+} from './SocialEcosystemSection';
 
 interface HomeViewProps {
   plans?: PlanItem[];
   onNavigate: (route: AppRoute) => void;
+  onLaunchCampaign?: () => void;
 }
 
 const VERTICAL_ORDER: VerticalId[] = ['beaute', 'mode', 'associations', 'commerces'];
@@ -193,7 +211,11 @@ function EyebrowPill({ children }: { children: React.ReactNode }) {
   return <span className="cx-eyebrow-pill">{children}</span>;
 }
 
-export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
+export function HomeView({
+  plans = INITIAL_PLANS,
+  onNavigate,
+  onLaunchCampaign,
+}: HomeViewProps) {
   const [selectedVertical, setSelectedVertical] = useState<VerticalId>('beaute');
   const [compareTab, setCompareTab] = useState<'agence' | 'crealux'>('crealux');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -216,7 +238,7 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 cx-container pt-12 pb-20 sm:pt-[50px] grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
+        <div className="relative z-10 cx-container pt-12 pb-[50px] sm:pt-[50px] grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
           {/* Left column */}
           <div>
             <div className="flex items-center gap-3 mb-6">
@@ -280,22 +302,60 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
                   );
                 })}
               </div>
-              <Button
-                variant="primary"
-                size="md"
-                fullWidth
-                className="mt-3"
-                onClick={() =>
-                  onNavigate({
-                    zone: 'auth',
-                    page: 'auth',
-                    mode: 'signup',
-                    vertical: selectedVertical,
-                  })
-                }
-              >
-                Je soulage ma com’ — {VERTICALS[selectedVertical].label}
-              </Button>
+              <div className="mt-3 flex flex-col sm:flex-row gap-2">
+                <Button
+                  variant="primary"
+                  size="md"
+                  fullWidth
+                  onClick={() =>
+                    onNavigate({
+                      zone: 'auth',
+                      page: 'auth',
+                      mode: 'signup',
+                      vertical: selectedVertical,
+                    })
+                  }
+                >
+                  Je soulage ma com’ — {VERTICALS[selectedVertical].label}
+                </Button>
+                {onLaunchCampaign && (
+                  <button
+                    type="button"
+                    onClick={onLaunchCampaign}
+                    className="h-[44px] px-4 rounded-full border border-[var(--hair-strong)] bg-[var(--page)] hover:bg-[var(--hover)] text-[13px] font-medium text-[var(--ink)] inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer shrink-0"
+                  >
+                    <CalendarPlus className="h-4 w-4 text-[var(--cta)]" />
+                    Lancer une campagne
+                  </button>
+                )}
+              </div>
+
+              {/* Compact social channels bar */}
+              <div className="mt-3.5 pt-3 border-t border-[var(--hair)] flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center -space-x-1.5">
+                  {(['facebook', 'instagram', 'tiktok', 'whatsapp', 'telegram', 'linkedin'] as SocialGlyphId[]).map(
+                    (gid) => (
+                      <span
+                        key={gid}
+                        className="h-7 w-7 rounded-full bg-[var(--page)] border border-[var(--hair)] flex items-center justify-center"
+                      >
+                        <SocialBrandGlyph id={gid} className="h-4 w-4" />
+                      </span>
+                    )
+                  )}
+                </div>
+                <div className="flex items-center gap-3 font-mono text-[10.5px] text-[var(--muted)]">
+                  <span className="inline-flex items-center gap-1">
+                    <Heart className="h-3 w-3 text-[#C81E4E]" /> Likes
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Share2 className="h-3 w-3 text-[#1B7A43]" /> Partages
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <MousePointerClick className="h-3 w-3 text-[#1D6DA8]" /> Clics
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -330,20 +390,37 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
             </div>
 
             {/* Floating validation card bottom-right */}
-            <div className="cx-float-card absolute right-[2%] sm:right-[6%] bottom-[4%] px-4 py-3 flex items-center gap-3 cx-lift max-w-[260px]">
-              <span
-                className="h-9 w-9 rounded-full grid place-items-center shrink-0"
-                style={{ background: 'var(--sage)' }}
-              >
-                <Check className="h-4 w-4 text-[var(--ink)]" />
-              </span>
-              <div className="min-w-0">
-                <p className="text-[13px] font-semibold text-[var(--ink)] truncate">
-                  Post Tabaski validé
-                </p>
-                <p className="font-mono text-[10px] uppercase text-[var(--muted)] truncate">
-                  PROGRAMMÉ · 17 MAI · 10:00 DAKAR
-                </p>
+            <div className="cx-float-card absolute right-[2%] sm:right-[6%] bottom-[4%] px-4 py-3 flex flex-col gap-2 cx-lift max-w-[275px]">
+              <div className="flex items-center gap-3">
+                <span
+                  className="h-9 w-9 rounded-full grid place-items-center shrink-0"
+                  style={{ background: 'var(--sage)' }}
+                >
+                  <Check className="h-4 w-4 text-[var(--ink)]" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[13px] font-semibold text-[var(--ink)] truncate">
+                    Campagne Tabaski prête
+                  </p>
+                  <p className="font-mono text-[10px] uppercase text-[var(--muted)] truncate">
+                    PROGRAMMÉE · 17 MAI · 10:00 DAKAR
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-[var(--hair)]">
+                <div className="flex items-center -space-x-1">
+                  {(['facebook', 'instagram', 'tiktok', 'whatsapp'] as SocialGlyphId[]).map((gid) => (
+                    <span
+                      key={gid}
+                      className="h-5 w-5 rounded-full bg-[var(--panel)] border border-[var(--hair)] flex items-center justify-center"
+                    >
+                      <SocialBrandGlyph id={gid} className="h-3.5 w-3.5" />
+                    </span>
+                  ))}
+                </div>
+                <span className="font-mono text-[9.5px] uppercase text-[var(--live-text)]">
+                  Likes · Partages · Clics
+                </span>
               </div>
             </div>
           </div>
@@ -424,6 +501,33 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
                     >
                       {card.text}
                     </p>
+                    {card.id === 'social' && (
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-black/10">
+                        <div className="flex items-center -space-x-1.5">
+                          {(['facebook', 'instagram', 'tiktok', 'whatsapp', 'telegram'] as SocialGlyphId[]).map(
+                            (gid) => (
+                              <span
+                                key={gid}
+                                className="h-6 w-6 rounded-full bg-white/90 border border-black/10 flex items-center justify-center"
+                              >
+                                <SocialBrandGlyph id={gid} className="h-3.5 w-3.5" />
+                              </span>
+                            )
+                          )}
+                        </div>
+                        <div className="flex items-center gap-2.5 text-[11px] font-medium text-[#2B1D18]/80">
+                          <span className="inline-flex items-center gap-1">
+                            <Heart className="h-3 w-3 text-[#C81E4E]" /> Likes
+                          </span>
+                          <span className="inline-flex items-center gap-1">
+                            <MessageCircle className="h-3 w-3 text-[#C8430F]" /> DM
+                          </span>
+                          <span className="inline-flex items-center gap-1">
+                            <Share2 className="h-3 w-3 text-[#1B7A43]" /> Partages
+                          </span>
+                        </div>
+                      </div>
+                    )}
                   </div>
                   <p className="font-mono text-[10px] uppercase mt-3 text-[var(--muted)]">
                     {card.spec}
@@ -466,6 +570,12 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
           </div>
         </div>
       </section>
+
+      {/* 3b. Dark-plum Insyder-style Social Ecosystem Section */}
+      <SocialEcosystemSection
+        onNavigate={onNavigate}
+        onLaunchCampaign={onLaunchCampaign}
+      />
 
       {/* 4. Comment ça marche */}
       <section className="py-12 sm:py-[50px]">
@@ -542,38 +652,46 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
             <h2 className="cx-h2 mt-4">Attendre l&apos;agence 12 jours — ou souffler enfin.</h2>
           </div>
 
-          <div className="cx-panel rounded-[20px] border border-[var(--hair-strong)] bg-[var(--panel)] p-2 max-w-3xl mx-auto">
-            <div className="flex gap-1 p-1">
+          <div
+            className="rounded-[24px] p-4 sm:p-5 max-w-3xl mx-auto border border-white/10"
+            style={{
+              background:
+                'linear-gradient(160deg, #2D1728 0%, #241712 100%)',
+            }}
+          >
+            <div className="flex gap-1.5 p-1 rounded-full bg-white/8">
               {(
                 [
                   ['agence', "Avec l'agence"],
-                  ['crealux', 'Avec Créalux'],
+                  ['crealux', 'Créalux s’occupe de tout'],
                 ] as const
               ).map(([key, label]) => (
                 <button
                   key={key}
                   type="button"
                   onClick={() => setCompareTab(key)}
-                  className={`flex-1 h-[40px] rounded-full text-[13px] font-medium cursor-pointer border ${
+                  className={`flex-1 h-[40px] rounded-full text-[13px] font-medium cursor-pointer border transition-colors ${
                     compareTab === key
                       ? 'bg-[var(--cta)] border-[var(--cta)] text-white'
-                      : 'bg-[var(--panel)] border-[var(--hair-strong)] text-[var(--ink)] hover:bg-[var(--hover)]'
+                      : 'bg-transparent border-transparent text-[#FBF5EE]/70 hover:text-[#FBF5EE]'
                   }`}
                 >
                   {label}
                 </button>
               ))}
             </div>
-            <ul className="mt-2 divide-y divide-[var(--hair)]">
+            <ul className="mt-3 divide-y divide-white/10">
               {compareRows.map(([label, val]) => (
                 <li
                   key={label}
-                  className="flex justify-between gap-4 px-4 py-3.5 text-sm text-[var(--ink)]"
+                  className="flex justify-between gap-4 px-4 py-3.5 text-sm text-[#FBF5EE]"
                 >
-                  <span>{label}</span>
+                  <span className="text-[#FBF5EE]/85">{label}</span>
                   <span
                     className={`cx-mono-data ${
-                      compareTab === 'crealux' ? 'text-[var(--ink)] font-medium' : 'text-[var(--muted)]'
+                      compareTab === 'crealux'
+                        ? 'text-[#FF9E70] font-semibold'
+                        : 'text-[#FBF5EE]/60'
                     }`}
                   >
                     {val}
@@ -785,14 +903,21 @@ export function HomeView({ plans = INITIAL_PLANS, onNavigate }: HomeViewProps) {
                 <br />
                 <span className="cx-hl">freiner vos ventes.</span>
               </h2>
-              <Button
-                variant="primary"
-                size="md"
-                className="mt-8 self-start"
-                onClick={() => onNavigate({ zone: 'auth', page: 'auth', mode: 'signup' })}
-              >
-                Reprendre la main sur ma marque
-              </Button>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button
+                  variant="primary"
+                  size="md"
+                  onClick={() => onNavigate({ zone: 'auth', page: 'auth', mode: 'signup' })}
+                >
+                  Reprendre la main sur ma marque
+                </Button>
+                {onLaunchCampaign && (
+                  <Button variant="ghost" size="md" onClick={onLaunchCampaign}>
+                    <CalendarPlus className="h-4 w-4" />
+                    Créer &amp; programmer un post
+                  </Button>
+                )}
+              </div>
             </div>
             <img
               src={IMAGES.refKakemono}

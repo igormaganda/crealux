@@ -53,6 +53,7 @@ import { BackofficeShell } from './components/backoffice/BackofficeShell';
 import { StaffConsoleView } from './components/backoffice/StaffConsoleView';
 import { AdminView } from './components/backoffice/AdminView';
 import { DesignSystemView } from './components/system/DesignSystemView';
+import { QuickCampaignModal } from './components/shared/QuickCampaignModal';
 
 const STORAGE_KEY = 'crealux_studio_v3_state';
 
@@ -113,6 +114,7 @@ export default function App() {
   const [messageLogs, setMessageLogs] = useState<MessageLogEntry[]>(() =>
     loadStored('messageLogs', [])
   );
+  const [quickCampaignOpen, setQuickCampaignOpen] = useState(false);
   const [toasts, setToasts] = useState<NotificationToast[]>([]);
 
   // Persist interactive state changes in localStorage
@@ -289,18 +291,34 @@ export default function App() {
         <div className="min-h-screen flex flex-col bg-[var(--page)] text-[var(--ink)]">
           <StorefrontHeader route={route} onNavigate={navigate} />
           <main className="flex-1">
-            {route.page === 'home' && <HomeView plans={plans} onNavigate={navigate} />}
-            {route.page === 'reseaux' && <ReseauxLandingView onNavigate={navigate} />}
+            {route.page === 'home' && (
+              <HomeView
+                plans={plans}
+                onNavigate={navigate}
+                onLaunchCampaign={() => setQuickCampaignOpen(true)}
+              />
+            )}
+            {route.page === 'reseaux' && (
+              <ReseauxLandingView
+                onNavigate={navigate}
+                onLaunchCampaign={() => setQuickCampaignOpen(true)}
+              />
+            )}
             {route.page === 'vertical' && (
               <VerticalLandingView
                 key={route.vertical}
                 verticalId={route.vertical}
                 plans={plans}
                 onNavigate={navigate}
+                onLaunchCampaign={() => setQuickCampaignOpen(true)}
               />
             )}
             {route.page === 'registre' && (
-              <RegistreView plans={plans} onNavigate={navigate} />
+              <RegistreView
+                plans={plans}
+                onNavigate={navigate}
+                onLaunchCampaign={() => setQuickCampaignOpen(true)}
+              />
             )}
             {route.page === 'checkout' && (
               <CheckoutView
@@ -513,6 +531,28 @@ export default function App() {
   return (
     <>
       {renderContent()}
+
+      {/* Client quick campaign creation & scheduling modal accessible from storefront */}
+      <QuickCampaignModal
+        open={quickCampaignOpen}
+        defaultBrandName={currentBrand.name}
+        onClose={() => setQuickCampaignOpen(false)}
+        onErrorToast={(msg) => pushToast(msg, 'danger')}
+        onSubmit={(campaign, planningEvent) => {
+          setCampaigns((prev) => [campaign, ...prev]);
+          setPlanning((prev) => [...prev, planningEvent]);
+          appendAudit(
+            'CAMPAGNE_CLIENT_FRONT',
+            campaign.id,
+            `Campagne créée et programmée pour le ${planningEvent.dateIso} (${(campaign.channels || [campaign.channel]).join(', ')}).`
+          );
+          pushToast(
+            `Campagne « ${campaign.name} » créée et ajoutée au planning (${planningEvent.dateIso}).`,
+            'live'
+          );
+          navigate({ zone: 'member', tab: 'campagnes' });
+        }}
+      />
 
       {/* Minimal hairline toast notifications */}
       {toasts.length > 0 && (

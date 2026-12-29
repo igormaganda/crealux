@@ -1,12 +1,24 @@
 import { useState } from 'react';
-import { ArrowRight, Check, Download, Upload } from 'lucide-react';
+import {
+  ArrowRight,
+  Bookmark,
+  CalendarPlus,
+  Check,
+  Download,
+  Heart,
+  MessageCircle,
+  Share2,
+  Upload,
+} from 'lucide-react';
 import { AppRoute } from '../../types';
 import { BRANDING_SUPPORTS } from '../../data/crealuxData';
 import { PrintSupportId, triggerSvgDownload } from '../../utils/printFileGenerator';
 import { Button, ImageWithFallback, SectionKicker } from '../ui/Primitives';
+import { SocialBrandGlyph } from './SocialEcosystemSection';
 
 interface BrandingSupportsSectionProps {
   onNavigate: (route: AppRoute) => void;
+  onLaunchCampaign?: () => void;
   initialPreset?: { name: string; city: string; color: string };
   sectorImage?: string;
   kicker?: string;
@@ -23,6 +35,7 @@ const INK_SWATCHES = ['#2B1D18', '#C8430F', '#4A2341', '#2B3B35'];
 
 export function BrandingSupportsSection({
   onNavigate,
+  onLaunchCampaign,
   initialPreset,
   sectorImage,
   kicker = 'Supports créatifs & branding',
@@ -186,6 +199,24 @@ export function BrandingSupportsSection({
                 className="h-full w-full object-cover"
                 fallbackTitle={activeSupport.label}
               />
+
+              {/* Réseaux sociaux: live social glyphs + illustrative engagement strip */}
+              {activeSupport.id === 'reseaux' && (
+                <>
+                  <div className="absolute top-3 left-3 flex items-center -space-x-1.5 bg-[var(--panel)]/92 backdrop-blur-sm border border-[var(--hair)] rounded-full px-2 py-1.5 shadow-sm">
+                    <SocialBrandGlyph id="facebook" className="h-5 w-5" />
+                    <SocialBrandGlyph id="instagram" className="h-5 w-5" />
+                    <SocialBrandGlyph id="tiktok" className="h-5 w-5" />
+                    <SocialBrandGlyph id="linkedin" className="h-5 w-5" />
+                  </div>
+                  <div className="absolute top-3 right-3 inline-flex items-center gap-2 bg-[#1A1017]/82 backdrop-blur-sm text-[#FBF5EE] rounded-full px-3 py-1.5 text-[11px] font-medium">
+                    <Heart className="h-3.5 w-3.5 text-[#FF8DA8]" />
+                    <MessageCircle className="h-3.5 w-3.5 text-[#FFBE94]" />
+                    <Share2 className="h-3.5 w-3.5 text-[#7BE0A3]" />
+                    <Bookmark className="h-3.5 w-3.5 text-[#FBE7B8]" />
+                  </div>
+                </>
+              )}
 
               {/* Tote bag: centered cleanly on blank canvas */}
               {activeSupport.id === 'totebag' && (
@@ -392,14 +423,22 @@ export function BrandingSupportsSection({
                   Généré depuis votre kit de marque
                 </span>
               )}
-              <Button
-                variant="primary"
-                size="md"
-                onClick={() => onNavigate({ zone: 'member', tab: 'kit' })}
-              >
-                Configurer ma marque
-                <ArrowRight className="h-4 w-4" />
-              </Button>
+              <div className="flex flex-wrap gap-2">
+                {activeSupport.id === 'reseaux' && onLaunchCampaign && (
+                  <Button variant="ghost" size="md" onClick={onLaunchCampaign}>
+                    <CalendarPlus className="h-4 w-4" />
+                    Lancer une campagne
+                  </Button>
+                )}
+                <Button
+                  variant="primary"
+                  size="md"
+                  onClick={() => onNavigate({ zone: 'member', tab: 'kit' })}
+                >
+                  Configurer ma marque
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </div>
             </div>
           </div>
         </div>

@@ -446,11 +446,13 @@ export function SocialSquircleMosaic() {
 
 export function SocialEcosystemSection({
   onNavigate,
+  onLaunchCampaign,
   title = 'Publiez là où vos clientes likent, partagent et vous écrivent.',
   subtitle = 'Fini de tout recadrer et réécrire à la main : vos posts, stories et carrousels sortent prêts pour chaque réseau et chaque clic vers WhatsApp.',
   showCta = true,
 }: {
   onNavigate: (route: AppRoute) => void;
+  onLaunchCampaign?: () => void;
   title?: string;
   subtitle?: string;
   showCta?: boolean;
@@ -482,18 +484,29 @@ export function SocialEcosystemSection({
                   <Button
                     variant="primary"
                     size="md"
-                    onClick={() => onNavigate({ zone: 'front', page: 'reseaux' })}
+                    onClick={() =>
+                      onLaunchCampaign
+                        ? onLaunchCampaign()
+                        : onNavigate({ zone: 'front', page: 'reseaux' })
+                    }
                   >
-                    Voir mon planning annuel
+                    {onLaunchCampaign ? 'Lancer une campagne' : 'Voir mon planning annuel'}
                     <ArrowRight className="h-4 w-4" />
                   </Button>
                   <button
                     type="button"
-                    onClick={() => onNavigate({ zone: 'member', tab: 'messagerie' })}
+                    onClick={() => onNavigate({ zone: 'front', page: 'reseaux' })}
                     className="inline-flex h-[44px] items-center gap-2 rounded-full border border-white/25 px-5 text-[13px] font-medium text-[#FBF5EE] hover:bg-white/10 cursor-pointer whitespace-nowrap"
                   >
+                    Planning annuel
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate({ zone: 'member', tab: 'messagerie' })}
+                    className="inline-flex h-[44px] items-center gap-2 rounded-full border border-white/25 px-4 text-[13px] font-medium text-[#FBF5EE] hover:bg-white/10 cursor-pointer whitespace-nowrap"
+                  >
                     <SocialBrandGlyph id="whatsapp" className="h-4 w-4" />
-                    Valider sur WhatsApp
+                    WhatsApp
                   </button>
                 </div>
               )}
